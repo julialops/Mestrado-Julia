@@ -4,2051 +4,393 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painel do Mestrado — SAFs e Comercialização</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root {
-  /* Paleta inspirada em xilogravura de feira – blocos de cor viva */
-  --red: #c1443e;
-  --red-light: #d4625c;
-  --green-dark: #2d5a27;
-  --green: #5a8a3c;
-  --green-mid: #7aad4a;
-  --green-light: #a4c45c;
-  --lime: #d2e59e;
-  --yellow: #d4a030;
-  --orange: #e8862a;
-  --cream: #faf6ed;
-  --cream-dark: #ede5d0;
-  --brown: #5c3d2e;
-  --brown-light: #8b6b52;
-  --text: #2a2318;
-  --text-mid: #5c5040;
-  --text-light: #8a7e6e;
-  --white: #ffffff;
-
-  --font-display: 'Archivo Black', Impact, sans-serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
-
-  color-scheme: light;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { height: 100%; }
-body {
-  height: 100%;
-  font-family: var(--font-body);
-  color: var(--text);
-  background: var(--cream);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-/* ── NAV ── */
-.topbar {
-  background: var(--green-dark);
-  color: var(--white);
-  padding: 0 20px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-  height: 60px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.topbar-logo {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  margin-right: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.topbar-logo svg { flex-shrink: 0; }
-.nav-btn {
-  background: none;
-  border: 2px solid transparent;
-  color: rgba(255,255,255,0.7);
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.85rem;
-  padding: 8px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.15s;
-}
-.nav-btn:hover { color: var(--white); background: rgba(255,255,255,0.1); }
-.nav-btn.active {
-  color: var(--white);
-  background: rgba(255,255,255,0.15);
-  border-color: rgba(255,255,255,0.3);
-}
-
-/* ── MAIN ── */
-.main-scroll {
-  flex: 1;
-  overflow-y: auto;
-  padding: 24px 20px 60px;
-}
-.page { display: none; max-width: 1100px; margin: 0 auto; }
-.page.active { display: block; }
-
-/* ── TYPOGRAPHY ── */
-h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1.1;
-  text-wrap: balance;
-  margin-bottom: 8px;
-}
-h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.3rem, 3vw, 1.8rem);
-  line-height: 1.2;
-  text-wrap: balance;
-  margin-bottom: 12px;
-}
-h3 {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 1.05rem;
-  margin-bottom: 6px;
-}
-.subtitle {
-  font-size: 1.05rem;
-  color: var(--text-mid);
-  margin-bottom: 24px;
-  line-height: 1.5;
-}
-
-/* ── COLORED BLOCKS (hero grid) ── */
-.hero-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  margin-bottom: 32px;
-}
-.hero-block {
-  border-radius: 16px;
-  padding: 24px;
-  min-height: 150px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s;
-  position: relative;
-  overflow: hidden;
-}
-.hero-block:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
-.hero-block::after {
-  content: '';
-  position: absolute;
-  bottom: -20px;
-  right: -20px;
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.1);
-}
-.hero-block .block-icon { font-size: 2.2rem; margin-bottom: 12px; opacity: 0.9; }
-.hero-block h2 { color: inherit; font-size: 1.3rem; margin-bottom: 4px; }
-.hero-block p { font-size: 0.9rem; opacity: 0.85; line-height: 1.4; }
-
-.bg-red { background: var(--red); color: var(--white); }
-.bg-green { background: var(--green); color: var(--white); }
-.bg-green-dark { background: var(--green-dark); color: var(--white); }
-.bg-yellow { background: var(--yellow); color: var(--brown); }
-.bg-orange { background: var(--orange); color: var(--white); }
-.bg-lime { background: var(--green-light); color: var(--green-dark); }
-
-/* ── CARDS ── */
-.card {
-  background: var(--white);
-  border-radius: 14px;
-  padding: 20px;
-  margin-bottom: 14px;
-  border: 1px solid var(--cream-dark);
-  transition: box-shadow 0.15s;
-}
-.card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-.card-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-.card-header h3 { flex: 1; }
-
-/* ── STATUS BADGES ── */
-.badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 20px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.badge-rascunho { background: var(--cream-dark); color: var(--text-mid); }
-.badge-definido { background: #dbeafe; color: #1e40af; }
-.badge-andamento { background: #fef3c7; color: #92400e; }
-.badge-concluido { background: #d1fae5; color: #065f46; }
-.badge-bloqueado { background: #fee2e2; color: #991b1b; }
-.badge-planejada { background: var(--lime); color: var(--green-dark); }
-.badge-pronto { background: #dbeafe; color: #1e40af; }
-.badge-aplicacao { background: #fef3c7; color: #92400e; }
-.badge-coletado { background: #e0e7ff; color: #3730a3; }
-.badge-analise-feita { background: #d1fae5; color: #065f46; }
-.badge-avaliacao { background: #fce7f3; color: #9d174d; }
-.badge-descartada { background: #f3f4f6; color: #6b7280; text-decoration: line-through; }
-/* data badges */
-.badge-solicitada { background: #fef3c7; color: #92400e; }
-.badge-recebida { background: #dbeafe; color: #1e40af; }
-.badge-parcial { background: #e0e7ff; color: #3730a3; }
-.badge-bruto { background: #f3f4f6; color: #6b7280; }
-.badge-limpeza { background: #fef3c7; color: #92400e; }
-.badge-limpo { background: #dbeafe; color: #1e40af; }
-.badge-analisado { background: #d1fae5; color: #065f46; }
-
-/* ── SELECT for status ── */
-.status-select {
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 5px 10px;
-  border-radius: 20px;
-  border: 2px solid var(--cream-dark);
-  background: var(--white);
-  cursor: pointer;
-  color: var(--text);
-  appearance: auto;
-}
-
-/* ── SECTION DIVIDERS ── */
-.section-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 32px 0 16px;
-}
-.section-bar h2 { margin-bottom: 0; }
-.section-bar::after {
-  content: '';
-  flex: 1;
-  height: 3px;
-  background: var(--cream-dark);
-  border-radius: 2px;
-}
-
-/* ── PROGRESS BAR ── */
-.progress-bar {
-  width: 100%;
-  height: 10px;
-  background: var(--cream-dark);
-  border-radius: 5px;
-  overflow: hidden;
-  margin: 8px 0;
-}
-.progress-fill {
-  height: 100%;
-  border-radius: 5px;
-  transition: width 0.4s ease;
-}
-.pf-green { background: var(--green); }
-.pf-yellow { background: var(--yellow); }
-.pf-red { background: var(--red); }
-
-/* ── INFO BOX ── */
-.info-box {
-  border-left: 4px solid var(--green);
-  background: rgba(90, 138, 60, 0.08);
-  padding: 14px 18px;
-  border-radius: 0 10px 10px 0;
-  margin-bottom: 16px;
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-.info-box.warn { border-color: var(--yellow); background: rgba(212,160,48,0.08); }
-.info-box.alert { border-color: var(--red); background: rgba(193,68,62,0.08); }
-
-/* ── TABLE ── */
-.data-table-wrap { overflow-x: auto; margin-bottom: 16px; }
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-  min-width: 700px;
-}
-.data-table th {
-  text-align: left;
-  padding: 10px 12px;
-  background: var(--green-dark);
-  color: var(--white);
-  font-weight: 600;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-.data-table th:first-child { border-radius: 10px 0 0 0; }
-.data-table th:last-child { border-radius: 0 10px 0 0; }
-.data-table td {
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--cream-dark);
-  vertical-align: top;
-}
-.data-table tr:hover td { background: rgba(90,138,60,0.04); }
-.data-table .obs { font-size: 0.82rem; color: var(--text-mid); margin-top: 2px; }
-
-/* ── EDITABLE ── */
-[contenteditable] {
-  outline: none;
-  border-radius: 4px;
-  transition: box-shadow 0.15s;
-}
-[contenteditable]:focus {
-  box-shadow: 0 0 0 2px var(--green-light);
-}
-[contenteditable]:empty::before {
-  content: attr(data-placeholder);
-  color: var(--text-light);
-  font-style: italic;
-}
-
-/* ── TAGS ── */
-.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.tag {
-  font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: var(--cream-dark);
-  color: var(--text-mid);
-}
-
-/* ── TIMELINE ── */
-.timeline { position: relative; padding-left: 28px; }
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 10px;
-  top: 4px;
-  bottom: 4px;
-  width: 3px;
-  background: var(--cream-dark);
-  border-radius: 2px;
-}
-.tl-item {
-  position: relative;
-  margin-bottom: 20px;
-}
-.tl-dot {
-  position: absolute;
-  left: -24px;
-  top: 4px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 3px solid var(--cream);
-}
-.tl-dot.done { background: var(--green); }
-.tl-dot.current { background: var(--yellow); box-shadow: 0 0 0 3px rgba(212,160,48,0.3); }
-.tl-dot.pending { background: var(--cream-dark); }
-.tl-dot.blocked { background: var(--red); }
-
-/* ── KANBAN-LIKE COLUMNS ── */
-.kanban-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 12px;
-  margin-bottom: 24px;
-}
-.kanban-col {
-  background: var(--white);
-  border-radius: 12px;
-  padding: 14px;
-  border: 1px solid var(--cream-dark);
-  text-align: center;
-}
-.kanban-col h3 { font-size: 0.85rem; color: var(--text-mid); margin-bottom: 4px; }
-.kanban-col .big-num {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  line-height: 1.2;
-}
-
-/* ── DECORATIVE VEGGIE SVGs ── */
-.deco-svg {
-  position: absolute;
-  opacity: 0.08;
-  pointer-events: none;
-}
-
-/* ── DATA CARDS (Dados page) ── */
-.data-card {
-  background: var(--white);
-  border-radius: 14px;
-  border: 1px solid var(--cream-dark);
-  margin-bottom: 12px;
-  overflow: hidden;
-  transition: box-shadow 0.15s;
-}
-.data-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-.data-card-header {
-  padding: 16px 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  user-select: none;
-}
-.data-card-header .dc-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.4rem;
-  flex-shrink: 0;
-}
-.data-card-header .dc-info { flex: 1; min-width: 0; }
-.data-card-header .dc-info h3 {
-  font-size: 0.95rem;
-  margin-bottom: 2px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.data-card-header .dc-info .dc-sub {
-  font-size: 0.82rem;
-  color: var(--text-mid);
-}
-.data-card-header .dc-chevron {
-  font-size: 1.2rem;
-  color: var(--text-light);
-  transition: transform 0.2s;
-  flex-shrink: 0;
-}
-.data-card.open .dc-chevron { transform: rotate(90deg); }
-.data-card-body {
-  display: none;
-  padding: 0 20px 16px;
-  border-top: 1px solid var(--cream-dark);
-}
-.data-card.open .data-card-body { display: block; padding-top: 16px; }
-.dc-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-@media (max-width: 600px) { .dc-grid { grid-template-columns: 1fr; } }
-.dc-field {
-  background: var(--cream);
-  border-radius: 8px;
-  padding: 10px 14px;
-}
-.dc-field label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-light);
-  display: block;
-  margin-bottom: 4px;
-}
-.dc-field .dc-val {
-  font-size: 0.88rem;
-  color: var(--text);
-  line-height: 1.4;
-}
-.dc-analyses {
-  margin-top: 12px;
-}
-.dc-analyses h4 {
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--green-dark);
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.dc-analysis-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 8px;
-  margin: 0 6px 6px 0;
-  line-height: 1.3;
-}
-.dc-analysis-tag.quanti { background: #dbeafe; color: #1e40af; }
-.dc-analysis-tag.quali { background: #fce7f3; color: #9d174d; }
-.dc-analysis-tag.geo { background: #d1fae5; color: #065f46; }
-.dc-analysis-tag.cruzamento { background: #fef3c7; color: #92400e; }
-.dc-analysis-tag.descritiva { background: #e0e7ff; color: #3730a3; }
-.dc-obs {
-  margin-top: 12px;
-  font-size: 0.85rem;
-  color: var(--text-mid);
-  line-height: 1.5;
-  border-left: 3px solid var(--cream-dark);
-  padding-left: 12px;
-}
-.dc-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--green);
-  text-decoration: none;
-  margin-top: 10px;
-}
-.dc-link:hover { text-decoration: underline; }
-.dc-category {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 28px 0 12px;
-}
-.dc-category h2 {
-  margin-bottom: 0;
-  font-size: 1.1rem;
-  white-space: nowrap;
-}
-.dc-category .dc-cat-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  flex-shrink: 0;
-}
-.dc-category::after {
-  content: '';
-  flex: 1;
-  height: 3px;
-  background: var(--cream-dark);
-  border-radius: 2px;
-}
-/* ── SOLICITATION CARDS ── */
-.sol-card {
-  background: var(--white);
-  border-radius: 14px;
-  border: 1px solid var(--cream-dark);
-  margin-bottom: 16px;
-  overflow: hidden;
-  transition: box-shadow 0.15s;
-}
-.sol-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-.sol-header {
-  padding: 16px 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  user-select: none;
-}
-.sol-header .sol-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.4rem;
-  flex-shrink: 0;
-}
-.sol-header .sol-info { flex: 1; min-width: 0; }
-.sol-header .sol-info h3 {
-  font-size: 0.95rem;
-  margin-bottom: 2px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.sol-header .sol-info .sol-meta {
-  font-size: 0.82rem;
-  color: var(--text-mid);
-}
-.sol-chevron {
-  font-size: 1.2rem;
-  color: var(--text-light);
-  transition: transform 0.2s;
-  flex-shrink: 0;
-}
-.sol-card.open .sol-chevron { transform: rotate(90deg); }
-.sol-body {
-  display: none;
-  padding: 16px 20px;
-  border-top: 1px solid var(--cream-dark);
-}
-.sol-card.open .sol-body { display: block; }
-.sol-section { margin-bottom: 16px; }
-.sol-section:last-child { margin-bottom: 0; }
-.sol-section h4 {
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--green-dark);
-  margin-bottom: 8px;
-}
-.sol-content {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--text);
-  background: var(--cream);
-  border-radius: 8px;
-  padding: 10px 14px;
-  min-height: 40px;
-}
-.sol-link-row {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 8px;
-  align-items: center;
-}
-.sol-link-row input {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  padding: 8px 12px;
-  border: 1px solid var(--cream-dark);
-  border-radius: 8px;
-  background: var(--white);
-  color: var(--text);
-}
-.sol-link-row input:first-child { flex: 1; }
-.sol-link-row input:last-of-type { flex: 2; }
-.sol-link-open {
-  font-size: 0.85rem;
-  color: var(--green);
-  cursor: pointer;
-  flex-shrink: 0;
-  text-decoration: none;
-  font-weight: 600;
-}
-.sol-link-del {
-  font-size: 1rem;
-  color: var(--red-light);
-  cursor: pointer;
-  flex-shrink: 0;
-  background: none;
-  border: none;
-  padding: 4px;
-  font-family: var(--font-body);
-}
-.sol-add-link {
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--green);
-  background: none;
-  border: 1px dashed var(--green-light);
-  border-radius: 8px;
-  padding: 6px 14px;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.sol-add-link:hover { background: rgba(90,138,60,0.06); }
-.sol-add-card {
-  border: 2px dashed var(--cream-dark);
-  border-radius: 14px;
-  padding: 24px;
-  text-align: center;
-  cursor: pointer;
-  color: var(--text-light);
-  transition: all 0.15s;
-  margin-bottom: 16px;
-}
-.sol-add-card:hover { border-color: var(--green-light); color: var(--green); }
-.badge-enviada { background: #dbeafe; color: #1e40af; }
-.badge-aguardando { background: #fef3c7; color: #92400e; }
-.badge-resp-parcial { background: #e0e7ff; color: #3730a3; }
-.badge-resp-completa { background: #d1fae5; color: #065f46; }
-.badge-nao-enviada { background: #f3f4f6; color: #6b7280; }
-
-/* Filter pills */
-.filter-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 20px;
-}
-.filter-pill {
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 6px 14px;
-  border-radius: 20px;
-  border: 2px solid var(--cream-dark);
-  background: var(--white);
-  cursor: pointer;
-  color: var(--text-mid);
-  transition: all 0.15s;
-}
-.filter-pill:hover { border-color: var(--green-light); }
-.filter-pill.active {
-  background: var(--green-dark);
-  color: var(--white);
-  border-color: var(--green-dark);
-}
-
-/* ── RESPONSIVE ── */
-@media (max-width: 600px) {
-  .topbar { padding: 0 12px; height: 52px; }
-  .topbar-logo { font-size: 0.95rem; }
-  .nav-btn { font-size: 0.78rem; padding: 6px 10px; }
-  .main-scroll { padding: 16px 14px 48px; }
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-block { min-height: 120px; }
+:root{
+--bg:#faf8f3;--bg2:#f2ede4;--card:#fff;--card-border:#e8e0d2;
+--text:#2c2416;--text-mid:#5a4e3c;--text-light:#8a7e6c;
+--green:#3d6b4f;--green-light:#5a9e6f;--green-pale:#e8f0ea;
+--brown:#7a5c3a;--brown-light:#a68b5b;--brown-pale:#f5efe6;
+--terra:#b56b4a;--terra-light:#d4916e;--terra-pale:#faf0eb;
+--gold:#c4973c;--gold-pale:#fdf6e8;
+--radius:12px;--shadow:0 2px 12px rgba(44,36,22,.08);
+--font-display:'Playfair Display',Georgia,serif;
+--font-body:'Source Sans 3',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6}
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(250,248,243,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--card-border);padding:0 24px;display:flex;align-items:center;gap:16px;height:56px}
+.logo{font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:var(--green);white-space:nowrap}
+.nav-tabs{display:flex;gap:4px;overflow-x:auto;flex:1}
+.nav-btn{font-family:var(--font-body);font-size:.82rem;font-weight:500;padding:6px 14px;border:none;border-radius:20px;background:transparent;color:var(--text-mid);cursor:pointer;white-space:nowrap;transition:all .2s}
+.nav-btn:hover{background:var(--green-pale);color:var(--green)}
+.nav-btn.active{background:var(--green);color:#fff}
+/* PAGES */
+.page{display:none;max-width:960px;margin:0 auto;padding:24px 16px 60px}
+.page.active{display:block}
+/* HERO */
+.hero{position:relative;border-radius:var(--radius);overflow:hidden;margin-bottom:32px;min-height:220px;display:flex;align-items:flex-end;padding:32px}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.35;mix-blend-mode:luminosity}
+.hero-content{position:relative;z-index:1}
+.hero h1{font-family:var(--font-display);font-size:2rem;color:var(--green);line-height:1.2;margin-bottom:8px}
+.hero p{font-size:1rem;color:var(--text-mid);max-width:560px}
+/* ART STRIP */
+.art-strip{display:flex;gap:16px;margin-bottom:32px;border-radius:var(--radius);overflow:hidden}
+.art-strip img{flex:1;min-width:0;height:160px;object-fit:cover;border-radius:var(--radius)}
+/* SECTION TITLE */
+.section-title{font-family:var(--font-display);font-size:1.3rem;font-weight:600;color:var(--text);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--green-pale)}
+/* STAT CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:32px}
+.stat-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:20px;text-align:center;box-shadow:var(--shadow)}
+.stat-card .num{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--green)}
+.stat-card .label{font-size:.85rem;color:var(--text-mid);margin-top:4px}
+/* OBJECTIVES */
+.obj-list{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.obj-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow)}
+.obj-card .tag{display:inline-block;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:2px 8px;border-radius:10px;margin-bottom:6px}
+.obj-card .tag.geral{background:var(--green-pale);color:var(--green)}
+.obj-card .tag.esp{background:var(--gold-pale);color:var(--gold)}
+.obj-card p{font-size:.95rem;color:var(--text)}
+/* TIMELINE */
+.timeline{position:relative;margin-bottom:32px;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--card-border)}
+.tl-item{position:relative;margin-bottom:20px}
+.tl-dot{position:absolute;left:-24px;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid var(--green);background:var(--bg)}
+.tl-item.done .tl-dot{background:var(--green)}
+.tl-item.doing .tl-dot{background:var(--gold);border-color:var(--gold)}
+.tl-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow)}
+.tl-card h4{font-size:.95rem;font-weight:600;margin-bottom:4px}
+.tl-card .tl-desc{font-size:.85rem;color:var(--text-mid)}
+.tl-card .tl-meta{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tl-card .tl-date{font-size:.78rem;color:var(--text-light)}
+/* STATUS SELECT */
+.status-sel{font-family:var(--font-body);font-size:.75rem;padding:3px 10px;border-radius:12px;border:1px solid var(--card-border);cursor:pointer;font-weight:500}
+.status-sel.nao-iniciado{background:#f5f5f5;color:#888}
+.status-sel.em-andamento{background:var(--gold-pale);color:var(--gold)}
+.status-sel.concluido{background:var(--green-pale);color:var(--green)}
+/* KANBAN */
+.kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:32px}
+.kb-col{background:var(--bg2);border-radius:var(--radius);padding:14px}
+.kb-col h3{font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;color:var(--text-mid)}
+.kb-card{background:var(--card);border:1px solid var(--card-border);border-radius:8px;padding:12px;margin-bottom:8px;font-size:.88rem;box-shadow:var(--shadow)}
+/* DATA TAB */
+.data-filters{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.filter-pill{font-family:var(--font-body);font-size:.78rem;padding:5px 14px;border-radius:16px;border:1px solid var(--card-border);background:var(--card);color:var(--text-mid);cursor:pointer;transition:all .2s}
+.filter-pill:hover,.filter-pill.active{background:var(--green);color:#fff;border-color:var(--green)}
+.data-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:32px}
+.data-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.data-card .dc-header{padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.data-card .dc-header h4{font-size:.9rem;font-weight:600;flex:1}
+.data-card .dc-header .arrow{transition:transform .2s;font-size:.8rem;color:var(--text-light)}
+.data-card.open .dc-header .arrow{transform:rotate(180deg)}
+.data-card .dc-body{display:none;padding:0 16px 14px;font-size:.85rem;color:var(--text-mid)}
+.data-card.open .dc-body{display:block}
+.dc-body .dc-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bg2)}
+.dc-body .dc-row:last-child{border:none}
+.dc-body .dc-label{font-weight:500;color:var(--text)}
+.dc-tag{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:10px;margin:2px;font-weight:500}
+.dc-tag.quanti{background:var(--green-pale);color:var(--green)}
+.dc-tag.quali{background:var(--terra-pale);color:var(--terra)}
+.dc-tag.geo{background:var(--gold-pale);color:var(--gold)}
+.dc-tag.sec{background:var(--brown-pale);color:var(--brown)}
+/* SOLICITACOES */
+.sol-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.sol-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.sol-card .sol-header{padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.sol-card .sol-header h4{font-size:.9rem;font-weight:600;flex:1}
+.sol-card .sol-header .arrow{transition:transform .2s;font-size:.8rem;color:var(--text-light)}
+.sol-card.open .sol-header .arrow{transform:rotate(180deg)}
+.sol-card .sol-body{display:none;padding:0 16px 14px}
+.sol-card.open .sol-body{display:block}
+.sol-body .sol-field{margin-bottom:10px}
+.sol-body .sol-field-label{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text-light);margin-bottom:4px}
+.sol-body [contenteditable]{font-family:var(--font-body);font-size:.88rem;padding:8px 10px;border:1px solid var(--card-border);border-radius:8px;min-height:32px;outline:none;transition:border .2s;display:block;width:100%}
+.sol-body [contenteditable]:focus{border-color:var(--green)}
+.sol-links{display:flex;flex-direction:column;gap:4px}
+.sol-link-row{display:flex;align-items:center;gap:6px}
+.sol-link-row a{font-size:.85rem;color:var(--green);word-break:break-all;text-decoration:none}
+.sol-link-row a:hover{text-decoration:underline}
+.sol-link-row .rm-link{font-size:.7rem;color:var(--terra);cursor:pointer;border:none;background:none}
+.add-link-btn,.add-sol-btn{font-family:var(--font-body);font-size:.82rem;padding:6px 14px;border-radius:8px;border:1px dashed var(--card-border);background:transparent;color:var(--text-mid);cursor:pointer;transition:all .2s}
+.add-link-btn:hover,.add-sol-btn:hover{border-color:var(--green);color:var(--green)}
+/* METODO CARDS */
+.method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:32px}
+.method-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.method-card h4{font-size:.95rem;font-weight:600;margin-bottom:8px;color:var(--green)}
+.method-card p{font-size:.88rem;color:var(--text-mid)}
+/* RESPONSIVE */
+@media(max-width:600px){
+.hero h1{font-size:1.4rem}
+.art-strip{flex-direction:column}
+.art-strip img{height:120px}
+.topbar{padding:0 12px;gap:8px}
+.page{padding:16px 12px 40px}
 }
 </style>
 </head>
 <body>
-
-<!-- ══ NAVIGATION ══ -->
-<nav class="topbar" role="navigation">
-  <div class="topbar-logo">
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-      <rect width="28" height="28" rx="6" fill="#a4c45c"/>
-      <path d="M7 20 C7 12, 14 6, 14 6 C14 6, 21 12, 21 20" stroke="#2d5a27" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <path d="M14 6 C16 8, 20 9, 20 9" stroke="#2d5a27" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M14 6 C12 8, 8 9, 8 9" stroke="#2d5a27" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <circle cx="14" cy="16" r="2" fill="#2d5a27"/>
-    </svg>
-    MESTRADO
-  </div>
-  <button class="nav-btn active" onclick="showPage('home')">Início</button>
-  <button class="nav-btn" onclick="showPage('objetivos')">Objetivos</button>
-  <button class="nav-btn" onclick="showPage('etapas')">Etapas</button>
-  <button class="nav-btn" onclick="showPage('metodos')">Metodologias</button>
-  <button class="nav-btn" onclick="showPage('dados')">Dados</button>
-  <button class="nav-btn" onclick="showPage('solicitacoes')">Solicitações</button>
+<!-- TOPBAR -->
+<nav class="topbar">
+<div class="logo">🌿 Mestrado</div>
+<div class="nav-tabs">
+<button class="nav-btn active" onclick="showPage('inicio',this)">Início</button>
+<button class="nav-btn" onclick="showPage('objetivos',this)">Objetivos</button>
+<button class="nav-btn" onclick="showPage('etapas',this)">Etapas</button>
+<button class="nav-btn" onclick="showPage('metodologias',this)">Metodologias</button>
+<button class="nav-btn" onclick="showPage('dados',this)">Dados</button>
+<button class="nav-btn" onclick="showPage('solicitacoes',this)">Solicitações</button>
+</div>
 </nav>
 
-<div class="main-scroll">
+<!-- INICIO -->
+<section id="inicio" class="page active">
+<div class="hero">
+<div class="hero-bg" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAGMAZADASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAAAQACAwQFBgf/xAA/EAABBAECBAQDBQUDAgYDAAABAAIDEQQSIQUxQVETImFxBjKBFCNCkaHBM1JisdEkcuGT8AcWQ1OS8RU0gv/EABoBAQADAQEBAAAAAAAAAAAAAAABAgMEBQb/xAAlEQEBAAICAgIDAQEBAQEAAAAAAAECEQMhEjEiMkFRBGEjgf/aAAwDAQACEQMRAD8A6ciIgIiICIiAiIgIiICKu43xOygqPZ6SNs8rT+Zd1mt6dSoz/reoDyHUEdh/+Q/ZU88fQuqKr4fxnS1E/Z1cDqYHZ+bM2/XTRWdj2yMD2ODmkXBBuCrSy+h9REUgiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAoviPFP8Jwp07ReV7hHELX7x5+mpUoqJxtV+0YrDQh35dOzO/8AuPL4fyq53U2KxlkkxB08ryQBYAnnzK+uFyb+K9xtGY72380Dy0m4C5dkeomA2tb1Vm4UxV1PWDD5LuhmPc/od9iq4y1rjQLPSymCrinG8bw6/kVXHKzLa99OpIvjXBzQ4G4IuF9XcoIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIteurIKClfUVDsrG/EnwHVBlnkbDA+RzmtaxpJLtgq5TcX0gYG1Mc2fm5rBb4XutDHscNfQQwxdwPaHygHn+305qsyG5Nt/JYZ8t38UrfinGcEUNqCN7nEavkbYN9Of8KqvkfUTSVExL5ZO88nmVr57tu0g8tl6ic8Bxuua+AuXkussonpPG9rA6R3IKtkuZJL5BTjRcB+JMyIpZcAGI+dh1KDhUvjZ0ridmGtJ5jb/wC1fPubX45JuulCKQRXUwNSSSCkBBFIqAxBOpBA1NKcmlAFBly+DjPeOfIe6hyuLYWLIY5ZbkHNrRaysjPOZM0gFsbeTf3KCR20YHqhH8g9wi75AjGLH5FShLEDuoZG6ssf7mhWY9mqMMBymHu8Kb6Gt1SRQVEkkkkgSSSSBJJBFAAiEkggKSSQQLqikEUCRSRCBBEJIjmgKIQRCAohBEICiEgkEBCcEAiEgIRQCeFKCCISCcAgICICgyMhuO0bW48gqY4lLf8ACYRdbEoNRU+KTiHCfv5n+UfVYPFuO50EscWO6MSPcKZpuwhJPNkFrp5C7bYHokTZZDYwNaizsKSSQSReYDmz/CkicdYDh9VcBuQj0S5Y5Qm8azfs8kz2TFr3yMFbjS4jt2KtQaMtsMbQ5oc9ziwfgI2F/wDfNXo2E2W/OBssXhL8iXO8V48Jpc7Uwd73vsuTKd7rpxy3j064BJIckV1uY1JFBSGkIVsnppUBiFJxCCBqBTkCgagU5BBDLNHF/EeB6dVCM2J3yh5HeqVLKd4j3vv8VD2Uce7PfZTIhqDJYRek1+amBBFjcFZsJ8pQjynQ5fhlw8MuAII5X2UWDTSRQUJJBFJAkkkkCSRSQBFJIIEkikECSCISHNAaRpJEIFSKCcECCISpEICEUAnBAgngJoTgpQcEQgEQgzc0apye2yrRjzFtbKaeTVkyj+V1foomPAla083Db6JuTsYfGmuZxrGla0O0ssAmt7P+VZZIx7AQaLfmB5gqTjcfiBrqBDWm1TxYGwYzXOdrc9tucfbkqeWrW2pcYuFtFp61+anY0mSxyITGtaYue/zWVMwlrNTuguwuXkusdonpPG9rA6R3IKtkuZJL5BTjRcB+JMyIpZcAGI+dh1KDhUvjZ0ridmGtJ5jb/wC1fPubX45JuulCKQRXUwNSSSCkBBFIqAxBOpBA1NKcmlAFBly+DjPeOfIe6hyuLYWLIY5ZbkHNrRaysjPOZM0gFsbeTf3KCR20YHqhH8g9wi75AjGLH5FShLEDuoZG6ssf7mhWY9mqMMBymHu8Kb6Gt1SRQVEkkkkgSSSSBJJBFAAiEkggKSSQQLqikEUCRSRCBBEJIjmgKIQRCAohBEICiEgkEBCcEAiEgIRQCeFKCCISCcAgICICgyMhuO0bW48gqY4lLf8ACYRdbEoNRU+KTiHCfv5n+UfVYPFuO50EscWO6MSPcKZpuwhJPNkFrp5C7bYHokTZZDYwNaizsKSSQSReYDmz/CkicdYDh9VcBuQj0S5Y5Qm8azfs8kz2TFr3yMFbjS4jt2KtQaMtsMbQ5oc9ziwfgI2F/wDfNXo2E2W/OBssXhL8iXO8V48Jpc7Uwd73vsuTKd7rpxy3j064BJIckV1uY1JFBSGkIVsnppUBiFJxCCBqBTkCgagU5BBDLNHF/EeB6dVCM2J3yh5HeqVLKd4j3vv8VD2Uce7PfZTIhqDJYRek1+amBBFjcFZsJ8pQjynQ5fhlw8MuAII5X2UWDTSRQUJJBFJAkkkkCSRSQBFJIIEkikECSCISHNAaRpJEIFSKCcECCISpEICEUAnBAgngJoTgpQcEQgEQgzc0apye2yrRjzFtbKaeTVkyj+V1foomPAla083Db6JuTsYfGmuZxrGla0O0ssAmt7P+VZZIx7AQaLfmB5gqTjcfiBrqBDWm1TxYGwYzXOdrc9tucfbkqeWrW2pcYuFtFp61+anY0mSxyITGtaYue/zWVMwlrNTuguwuXkusdonpPG9rA6R3IKtkuZJL5BTjRcB+JMyIpZcAGI+dh1KDhUvjZ0ridmGtJ5jb/wC1fPubX45JuulCKQRXUwNSSSCkBBFIqAxBOpBA1NKcmlAFBly+DjPeOfIe6hyuLYWLIY5ZbkHNrRaysjPOZM0gFsbeTf3KCR20YHqhH8g9wi75AjGLH5FShLEDuoZG6ssf7mhWY9mqMMBymHu8Kb6Gt1SRQVEkkkkgSSSSBJJBFAAiEkggKSSQQLqikEUCRSRCBBEJIjmgKIQRCAohBEICiEgkEBCcEAiEgIRQCeFKCCISCcAgICICgyMhuO0bW48gqY4lLf8ACYRdbEoNRQ==')"></div>
+<div class="hero-content">
+<h1>Diversificação de Canais de Comercialização e Consolidação de SAFs</h1>
+<p>Assentamentos federais de São Paulo · PPGI-EA · ESALQ/CENA/USP</p>
+</div>
+</div>
+<div class="art-strip">
+<img src="landscape.jpg" alt="Paisagem referência">
+<img src="trees.jpg" alt="Árvores referência">
+</div>
+<h2 class="section-title">Visão Geral</h2>
+<div class="stats-grid">
+<div class="stat-card"><div class="num">6</div><div class="label">Assentamentos</div></div>
+<div class="stat-card"><div class="num">~120</div><div class="label">Famílias estimadas</div></div>
+<div class="stat-card"><div class="num">4+</div><div class="label">Canais de escoamento</div></div>
+<div class="stat-card"><div class="num">5</div><div class="label">Fases da pesquisa</div></div>
+</div>
+</section>
 
-<!-- ══════════════════════════════════════ -->
-<!-- ══ PAGE: HOME ══ -->
-<!-- ══════════════════════════════════════ -->
-<div id="page-home" class="page active">
+<!-- OBJETIVOS -->
+<section id="objetivos" class="page">
+<h2 class="section-title">Objetivos da Pesquisa</h2>
+<div class="obj-list">
+<div class="obj-card"><span class="tag geral">Objetivo Geral</span><p>Analisar a relação entre a diversificação dos canais de comercialização e a consolidação/autonomia dos Sistemas Agroflorestais (SAFs) em assentamentos federais de reforma agrária no estado de São Paulo, no contexto pós-PDRS/Microbacias II.</p></div>
+<div class="obj-card"><span class="tag esp">Específico 1</span><p>Mapear e caracterizar os canais de comercialização utilizados pelos assentados que implantaram SAFs via PDRS.</p></div>
+<div class="obj-card"><span class="tag esp">Específico 2</span><p>Classificar os lotes segundo o grau de diversificação de canais (exclusivo, diversificado, circuitos curtos, compras públicas).</p></div>
+<div class="obj-card"><span class="tag esp">Específico 3</span><p>Avaliar indicadores de consolidação dos SAFs (diversidade produtiva, renda, autonomia de insumos, continuidade após retirada do suporte público).</p></div>
+<div class="obj-card"><span class="tag esp">Específico 4</span><p>Correlacionar o grau de diversificação de canais com os indicadores de consolidação dos SAFs.</p></div>
+<div class="obj-card"><span class="tag esp">Específico 5</span><p>Identificar estratégias autônomas de comercialização desenvolvidas pelas famílias após o fim do apoio institucional.</p></div>
+</div>
+</section>
 
-  <h1 style="color: var(--green-dark);">Painel do Mestrado</h1>
-  <p class="subtitle">Comercialização de SAFs em assentamentos federais de SP — como as cooperativas reorganizaram o escoamento após a retração do PAA/PNAE e o fim do PDRS.</p>
-
-  <div class="info-box">
-    <strong>Programa:</strong> PPGI-EA (ESALQ/CENA/USP) · <strong>Orientador:</strong> Paulo Eduardo Moruzzi Marques<br>
-    <strong>Vínculo:</strong> Projeto AFLORA (FAPESP 2023/10133-0) · <strong>Recorte:</strong> 14 assentamentos, 12 municípios, 17 organizações
-  </div>
-
-  <div class="hero-grid">
-    <div class="hero-block bg-red" onclick="showPage('objetivos')">
-      <div>
-        <div class="block-icon">
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="20" cy="20" r="8" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="20" cy="20" r="2" fill="currentColor"/></svg>
-        </div>
-        <h2>Objetivos</h2>
-      </div>
-      <p>Pergunta de pesquisa, hipóteses e objetivos específicos</p>
-    </div>
-
-    <div class="hero-block bg-green" onclick="showPage('etapas')">
-      <div>
-        <div class="block-icon">
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M8 32 L8 12 L20 4 L32 12 L32 32" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/><rect x="14" y="20" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2.5" fill="none"/><line x1="20" y1="20" x2="20" y2="32" stroke="currentColor" stroke-width="2"/></svg>
-        </div>
-        <h2>Etapas</h2>
-      </div>
-      <p>Timeline e progresso de cada fase da pesquisa</p>
-    </div>
-
-    <div class="hero-block bg-yellow" onclick="showPage('metodos')">
-      <div>
-        <div class="block-icon">
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="6" y="8" width="28" height="24" rx="3" stroke="currentColor" stroke-width="3" fill="none"/><line x1="6" y1="16" x2="34" y2="16" stroke="currentColor" stroke-width="2.5"/><line x1="18" y1="16" x2="18" y2="32" stroke="currentColor" stroke-width="2.5"/></svg>
-        </div>
-        <h2>Metodologias</h2>
-      </div>
-      <p>Métodos definidos, em avaliação e status de aplicação</p>
-    </div>
-
-    <div class="hero-block bg-green-dark" onclick="showPage('dados')">
-      <div>
-        <div class="block-icon">
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="12" rx="14" ry="5" stroke="currentColor" stroke-width="3" fill="none"/><path d="M6 12 V28 C6 31, 12 33, 20 33 C28 33, 34 31, 34 28 V12" stroke="currentColor" stroke-width="3" fill="none"/><path d="M6 20 C6 23, 12 25, 20 25 C28 25, 34 23, 34 20" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-        </div>
-        <h2>Dados</h2>
-      </div>
-      <p>Bases de dados, fontes, tratamento e universo da pesquisa</p>
-    </div>
-  </div>
-
-  <!-- Alertas -->
-  <div class="section-bar"><h2 style="color:var(--red);">Atenção</h2></div>
-  <div class="info-box warn">
-    ⏳ <strong>Dados PNAE:</strong> Aguardando retorno das prefeituras dos 12 municípios para completar cruzamento com dados do PAA.
-  </div>
-  <div class="info-box" style="border-color:var(--green);">
-    ✅ <strong>PPAIS:</strong> Resposta parcial recebida — planilha com dados por coordenadoria (2022–2026). Dados por cooperativa solicitados em seguida.
-  </div>
-  <div class="info-box alert">
-    🔧 <strong>Critério operacional:</strong> Definir o que é "acesso contínuo" ao PAA (contrato todo ano? A cada dois anos?).
-  </div>
-
+<!-- ETAPAS -->
+<section id="etapas" class="page">
+<h2 class="section-title">Etapas da Pesquisa</h2>
+<div class="timeline">
+<div class="tl-item done"><div class="tl-dot"></div><div class="tl-card"><h4>Fase 1 — Revisão Bibliográfica</h4><p class="tl-desc">Levantamento da literatura sobre SAFs, comercialização, agricultura familiar e políticas públicas (PDRS/Microbacias II).</p><div class="tl-meta"><span class="tl-date">Mar–Jun 2025</span><select class="status-sel concluido" onchange="updSel(this)"><option>Não iniciado</option><option>Em andamento</option><option selected>Concluído</option></select></div></div></div>
+<div class="tl-item doing"><div class="tl-dot"></div><div class="tl-card"><h4>Fase 2 — Desenho Metodológico</h4><p class="tl-desc">Definição do desenho convergente quali-quanti, construção dos instrumentos (formulário + roteiro de entrevista), pré-teste.</p><div class="tl-meta"><span class="tl-date">Jul–Set 2025</span><select class="status-sel em-andamento" onchange="updSel(this)"><option>Não iniciado</option><option selected>Em andamento</option><option>Concluído</option></select></div></div></div>
+<div class="tl-item"><div class="tl-dot"></div><div class="tl-card"><h4>Fase 3 — Coleta de Dados em Campo</h4><p class="tl-desc">Aplicação de formulários estruturados e entrevistas semiestruturadas nos assentamentos selecionados.</p><div class="tl-meta"><span class="tl-date">Out–Dez 2025</span><select class="status-sel nao-iniciado" onchange="updSel(this)"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div></div></div>
+<div class="tl-item"><div class="tl-dot"></div><div class="tl-card"><h4>Fase 4 — Análise e Triangulação</h4><p class="tl-desc">Estatística descritiva (quanti), análise de conteúdo Bardin (quali), triangulação dos dados.</p><div class="tl-meta"><span class="tl-date">Jan–Mar 2026</span><select class="status-sel nao-iniciado" onchange="updSel(this)"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div></div></div>
+<div class="tl-item"><div class="tl-dot"></div><div class="tl-card"><h4>Fase 5 — Redação e Defesa</h4><p class="tl-desc">Redação da dissertação, qualificação e defesa final.</p><div class="tl-meta"><span class="tl-date">Abr–Jul 2026</span><select class="status-sel nao-iniciado" onchange="updSel(this)"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div></div></div>
 </div>
 
-<!-- ══════════════════════════════════════ -->
-<!-- ══ PAGE: OBJETIVOS ══ -->
-<!-- ══════════════════════════════════════ -->
-<div id="page-objetivos" class="page">
-  <h1 style="color: var(--red);">Objetivos</h1>
-  <p class="subtitle">Pergunta de pesquisa, hipóteses de trabalho e objetivos específicos.</p>
-
-  <div class="card" style="border-left: 5px solid var(--red);">
-    <h3>Pergunta de pesquisa</h3>
-    <p style="font-size:1.05rem; line-height:1.6; margin-top:8px;" contenteditable="true">Como as cooperativas e associações de assentamentos federais de SP reorganizaram a comercialização dos produtos dos SAFs durante a retração do PAA/PNAE e após o fim do PDRS?</p>
-  </div>
-
-  <div class="card" style="border-left: 5px solid var(--orange);">
-    <h3>Hipótese central</h3>
-    <p style="line-height:1.6; margin-top:8px;" contenteditable="true">A oscilação no acesso aos mercados institucionais (um ano tem contrato, outro não) pode ser mais prejudicial para a consolidação dos SAFs do que a ausência total de acesso — a instabilidade dificulta o planejamento produtivo e comercial das cooperativas.</p>
-  </div>
-
-  <div class="section-bar"><h2 style="color:var(--red);">Objetivos Específicos</h2></div>
-
-  <div id="objetivos-list">
-    <div class="card">
-      <div class="card-header">
-        <h3>1. Mapear e classificar as organizações por perfil de acesso ao PAA</h3>
-        <select class="status-select" onchange="saveState()">
-          <option value="andamento" selected>Em andamento</option>
-          <option value="rascunho">Rascunho</option>
-          <option value="definido">Definido</option>
-          <option value="concluido">Concluído</option>
-        </select>
-      </div>
-      <p style="color:var(--text-mid); font-size:0.9rem;">Grupos: acesso contínuo, acesso oscilante, nunca acessaram. Classificação depende de dados do PNAE e PPAIS.</p>
-      <div class="tag-row">
-        <span class="tag">Etapa 3</span>
-        <span class="tag">PAA</span>
-        <span class="tag">PNAE</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h3>2. Analisar como as cooperativas reorganizaram seus canais de comercialização</h3>
-        <select class="status-select" onchange="saveState()">
-          <option value="definido" selected>Definido</option>
-          <option value="rascunho">Rascunho</option>
-          <option value="andamento">Em andamento</option>
-          <option value="concluido">Concluído</option>
-        </select>
-      </div>
-      <p style="color:var(--text-mid); font-size:0.9rem;">Feiras, cestas, atravessadores, CEASA, venda direta — transição durante e após retração das compras públicas.</p>
-      <div class="tag-row">
-        <span class="tag">Etapa 5</span>
-        <span class="tag">Entrevistas</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h3>3. Identificar fatores de continuidade e abandono dos SAFs</h3>
-        <select class="status-select" onchange="saveState()">
-          <option value="definido" selected>Definido</option>
-          <option value="rascunho">Rascunho</option>
-          <option value="andamento">Em andamento</option>
-          <option value="concluido">Concluído</option>
-        </select>
-      </div>
-      <p style="color:var(--text-mid); font-size:0.9rem;">Relação entre perfil de acesso a mercados e manutenção/abandono dos sistemas agroflorestais implantados pelo PDRS.</p>
-      <div class="tag-row">
-        <span class="tag">Etapa 5–6</span>
-        <span class="tag">Triangulação</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h3>4. Contribuir para o aprimoramento de políticas públicas de apoio</h3>
-        <select class="status-select" onchange="saveState()">
-          <option value="rascunho" selected>Rascunho</option>
-          <option value="definido">Definido</option>
-          <option value="andamento">Em andamento</option>
-          <option value="concluido">Concluído</option>
-        </select>
-      </div>
-      <p style="color:var(--text-mid); font-size:0.9rem;">Propostas para articulação PDRS com PAA, PNAE, PPAIS, ATER — recomendações a partir dos achados.</p>
-      <div class="tag-row">
-        <span class="tag">Etapa 7</span>
-        <span class="tag">Redação</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-bar"><h2 style="color:var(--text-mid);">Histórico</h2></div>
-  <div class="card" style="background: var(--cream);">
-    <p style="font-size:0.9rem; color:var(--text-mid); line-height: 1.6;">
-      <strong>Reformulação:</strong> O foco original era "diversificação de canais de comercialização e sua relação com a consolidação dos SAFs", centrado em famílias individuais. Migrou para o papel das <strong>cooperativas e associações</strong> como unidade de análise, e para a questão de como elas <strong>reorganizaram</strong> a comercialização diante da retração das políticas públicas.
-    </p>
-  </div>
+<h2 class="section-title">Quadro de Tarefas</h2>
+<div class="kanban">
+<div class="kb-col"><h3>📋 A Fazer</h3>
+<div class="kb-card">Finalizar roteiro de entrevista semiestruturada</div>
+<div class="kb-card">Submeter projeto ao Comitê de Ética</div>
+<div class="kb-card">Agendar visitas aos assentamentos</div>
 </div>
-
-<!-- ══════════════════════════════════════ -->
-<!-- ══ PAGE: ETAPAS ══ -->
-<!-- ══════════════════════════════════════ -->
-<div id="page-etapas" class="page">
-  <h1 style="color: var(--green);">Etapas da Pesquisa</h1>
-  <p class="subtitle">Fases do trabalho, da revisão bibliográfica à defesa.</p>
-
-  <div class="timeline" id="timeline">
-
-    <div class="tl-item">
-      <div class="tl-dot done"></div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h3>1. Revisão bibliográfica e referencial teórico</h3>
-            <div class="tag-row"><span class="badge badge-concluido">Concluída</span></div>
-          </div>
-          <select class="status-select" data-step="1" onchange="updateTimeline(this)">
-            <option value="done" selected>Concluída</option>
-            <option value="current">Em andamento</option>
-            <option value="pending">Não iniciada</option>
-            <option value="blocked">Bloqueada</option>
-          </select>
-        </div>
-        <p style="font-size:0.9rem; color:var(--text-mid);">Comercialização da agricultura familiar, SAFs, PAA/PNAE, cooperativismo, políticas públicas.</p>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-dot current"></div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h3>2. Levantamento de dados secundários</h3>
-            <div class="tag-row"><span class="badge badge-andamento">Em andamento</span></div>
-          </div>
-          <select class="status-select" data-step="2" onchange="updateTimeline(this)">
-            <option value="done">Concluída</option>
-            <option value="current" selected>Em andamento</option>
-            <option value="pending">Não iniciada</option>
-            <option value="blocked">Bloqueada</option>
-          </select>
-        </div>
-        <p style="font-size:0.9rem; color:var(--text-mid);">PAA (Conab — recebido ✓), PNAE (prefeituras — aguardando), PPAIS (ITESP — aguardando), dados PDRS/SEMIL.</p>
-        <div class="progress-bar"><div class="progress-fill pf-yellow" style="width:60%"></div></div>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-dot current"></div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h3>3. Classificação das organizações</h3>
-            <div class="tag-row"><span class="badge badge-andamento">Em andamento</span></div>
-          </div>
-          <select class="status-select" data-step="3" onchange="updateTimeline(this)">
-            <option value="done">Concluída</option>
-            <option value="current" selected>Em andamento</option>
-            <option value="pending">Não iniciada</option>
-            <option value="blocked">Bloqueada</option>
-          </select>
-        </div>
-        <p style="font-size:0.9rem; color:var(--text-mid);">Grupos por perfil de acesso: contínuo, oscilante, nunca acessaram. Critério operacional em definição.</p>
-        <div class="progress-bar"><div class="progress-fill pf-yellow" style="width:40%"></div></div>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-dot pending"></div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h3>4. Definição da amostra</h3>
-            <div class="tag-row"><span class="badge badge-rascunho">Não iniciada</span></div>
-          </div>
-          <select class="status-select" data-step="4" onchange="updateTimeline(this)">
-            <option value="done">Concluída</option>
-            <option value="current">Em andamento</option>
-            <option value="pending" selected>Não iniciada</option>
-            <option value="blocked">Bloqueada</option>
-          </select>
-        </div>
-        <p style="font-size:0.9rem; color:var(--text-mid);">Amostragem intencional por variação máxima — seleção das cooperativas com base no perfil de acesso.</p>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-dot pending"></div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h3>5. Coleta de dados primários (campo)</h3>
-            <div class="tag-row"><span class="badge badge-rascunho">Não iniciada</span></div>
-          </div>
-          <select class="status-select" data-step="5" onchange="updateTimeline(this)">
-            <option value="done">Concluída</option>
-            <option value="current">Em andamento</option>
-            <option value="pending" selected>Não iniciada</option>
-            <option value="blocked">Bloqueada</option>
-          </select>
-        </div>
-        <p style="font-size:0.9rem; color:var(--text-mid);">Formulários estruturados + entrevistas semiestruturadas com representantes das cooperativas selecionadas.</p>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-dot pending"></div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h3>6. Análise de dados</h3>
-            <div class="tag-row"><span class="badge badge-rascunho">Não iniciada</span></div>
-          </div>
-          <select class="status-select" data-step="6" onchange="updateTimeline(this)">
-            <option value="done">Concluída</option>
-            <option value="current">Em andamento</option>
-            <option value="pending" selected>Não iniciada</option>
-            <option value="blocked">Bloqueada</option>
-          </select>
-        </div>
-        <p style="font-size:0.9rem; color:var(--text-mid);">Quali: análise de conteúdo (Bardin). Quanti: estatística descritiva. Triangulação quali-quanti (desenho convergente).</p>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-dot pending"></div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h3>7. Redação e defesa</h3>
-            <div class="tag-row"><span class="badge badge-rascunho">Não iniciada</span></div>
-          </div>
-          <select class="status-select" data-step="7" onchange="updateTimeline(this)">
-            <option value="done">Concluída</option>
-            <option value="current">Em andamento</option>
-            <option value="pending" selected>Não iniciada</option>
-            <option value="blocked">Bloqueada</option>
-          </select>
-        </div>
-        <p style="font-size:0.9rem; color:var(--text-mid);">Capítulos da dissertação, qualificação, revisões finais e defesa.</p>
-      </div>
-    </div>
-
-  </div>
+<div class="kb-col"><h3>🔄 Em Andamento</h3>
+<div class="kb-card">Revisão bibliográfica — Canais de comercialização</div>
+<div class="kb-card">Construção do formulário estruturado</div>
 </div>
+<div class="kb-col"><h3>✅ Feito</h3>
+<div class="kb-card">Definição do recorte geográfico (assentamentos)</div>
+<div class="kb-card">Mapeamento inicial de dados secundários</div>
+</div>
+</div>
+</section>
 
-<!-- ══════════════════════════════════════ -->
-<!-- ══ PAGE: METODOLOGIAS ══ -->
-<!-- ══════════════════════════════════════ -->
-<div id="page-metodos" class="page">
-  <h1 style="color: var(--yellow);">Metodologias</h1>
-  <p class="subtitle">Métodos definidos e em avaliação, com status de aplicação.</p>
+<!-- METODOLOGIAS -->
+<section id="metodologias" class="page">
+<h2 class="section-title">Abordagem Metodológica</h2>
+<div class="method-grid">
+<div class="method-card"><h4>Desenho Convergente (Quali-Quanti)</h4><p>Coleta simultânea de dados quantitativos (formulários) e qualitativos (entrevistas), com integração na fase de análise para uma visão abrangente do fenômeno.</p></div>
+<div class="method-card"><h4>Formulários Estruturados</h4><p>Instrumento quantitativo aplicado a todos os lotes selecionados. Coleta informações padronizadas sobre canais de comercialização, produção, renda e indicadores de consolidação dos SAFs.</p></div>
+<div class="method-card"><h4>Entrevistas Semiestruturadas</h4><p>Componente qualitativo com roteiro aberto para captar percepções, estratégias e narrativas das famílias sobre autonomia e comercialização pós-PDRS.</p></div>
+<div class="method-card"><h4>Análise de Conteúdo (Bardin)</h4><p>Técnica utilizada para analisar as entrevistas: pré-análise, exploração do material e tratamento dos resultados com categorização temática.</p></div>
+<div class="method-card"><h4>Estatística Descritiva</h4><p>Tratamento dos dados quantitativos: frequências, médias, correlações e construção de índices de diversificação de canais e consolidação dos SAFs.</p></div>
+<div class="method-card"><h4>Triangulação de Dados</h4><p>Confronto e integração dos achados quantitativos e qualitativos para validação cruzada e construção de uma interpretação robusta.</p></div>
+</div>
+</section>
 
-  <div class="section-bar"><h2 style="color:var(--green);">Métodos Definidos</h2></div>
+<!-- DADOS -->
+<section id="dados" class="page">
+<h2 class="section-title">Base de Dados</h2>
+<div class="data-filters">
+<button class="filter-pill active" onclick="filterData('all',this)">Todos</button>
+<button class="filter-pill" onclick="filterData('quanti',this)">Quantitativo</button>
+<button class="filter-pill" onclick="filterData('quali',this)">Qualitativo</button>
+<button class="filter-pill" onclick="filterData('geo',this)">Georreferenciado</button>
+<button class="filter-pill" onclick="filterData('sec',this)">Secundário</button>
+</div>
+<div class="data-grid">
 
-  <div class="card">
-    <div class="card-header">
-      <div>
-        <h3>Formulários estruturados → Estatística descritiva</h3>
-        <p style="font-size:0.88rem; color:var(--text-mid); margin-top:4px;">Coleta padronizada junto às cooperativas para caracterização socioeconômica, produtiva e comercial.</p>
-      </div>
-      <select class="status-select" onchange="saveState()">
-        <option value="planejada" selected>Planejada</option>
-        <option value="pronto">Instrumento pronto</option>
-        <option value="aplicacao">Em aplicação</option>
-        <option value="coletado">Dados coletados</option>
-        <option value="analise-feita">Análise concluída</option>
-      </select>
-    </div>
-    <div class="tag-row">
-      <span class="tag">Etapa 5</span>
-      <span class="tag">Obj. 1, 2</span>
-      <span class="tag">Quanti</span>
-    </div>
-  </div>
+<div class="data-card" data-type="quanti" onclick="toggleData(event,this)"><div class="dc-header"><h4>Formulários Estruturados (Lotes)</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>Coleta primária em campo</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag quanti">Quantitativo</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Estatística descritiva, índices de diversificação, correlações</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
 
-  <div class="card">
-    <div class="card-header">
-      <div>
-        <h3>Entrevistas semiestruturadas → Análise de conteúdo (Bardin)</h3>
-        <p style="font-size:0.88rem; color:var(--text-mid); margin-top:4px;">Com representantes das cooperativas selecionadas — percepções, estratégias de reorganização, dificuldades.</p>
-      </div>
-      <select class="status-select" onchange="saveState()">
-        <option value="planejada" selected>Planejada</option>
-        <option value="pronto">Instrumento pronto</option>
-        <option value="aplicacao">Em aplicação</option>
-        <option value="coletado">Dados coletados</option>
-        <option value="analise-feita">Análise concluída</option>
-      </select>
-    </div>
-    <div class="tag-row">
-      <span class="tag">Etapa 5–6</span>
-      <span class="tag">Obj. 2, 3</span>
-      <span class="tag">Quali</span>
-      <span class="tag">Bardin, 2015</span>
-    </div>
-  </div>
+<div class="data-card" data-type="quali" onclick="toggleData(event,this)"><div class="dc-header"><h4>Entrevistas Semiestruturadas</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>Coleta primária em campo</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag quali">Qualitativo</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Análise de conteúdo (Bardin), categorização temática</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
 
-  <div class="card">
-    <div class="card-header">
-      <div>
-        <h3>Triangulação quali-quanti (desenho convergente)</h3>
-        <p style="font-size:0.88rem; color:var(--text-mid); margin-top:4px;">Integração dos dados quantitativos (formulários + bases secundárias) com qualitativos (entrevistas) para validação cruzada.</p>
-      </div>
-      <select class="status-select" onchange="saveState()">
-        <option value="planejada" selected>Planejada</option>
-        <option value="pronto">Instrumento pronto</option>
-        <option value="aplicacao">Em aplicação</option>
-        <option value="coletado">Dados coletados</option>
-        <option value="analise-feita">Análise concluída</option>
-      </select>
-    </div>
-    <div class="tag-row">
-      <span class="tag">Etapa 6</span>
-      <span class="tag">Obj. todos</span>
-      <span class="tag">Mista</span>
-      <span class="tag">Bernard, 2017</span>
-    </div>
-  </div>
+<div class="data-card" data-type="sec" onclick="toggleData(event,this)"><div class="dc-header"><h4>Dados PDRS/Microbacias II</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>CATI/SAA-SP, relatórios do projeto</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel em-andamento" onchange="updSel(this);event.stopPropagation()"><option>Não iniciado</option><option selected>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag sec">Secundário</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Histórico do programa, lotes beneficiados, investimentos realizados</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
 
-  <div class="card">
-    <div class="card-header">
-      <div>
-        <h3>Amostragem intencional por variação máxima</h3>
-        <p style="font-size:0.88rem; color:var(--text-mid); margin-top:4px;">Seleção das cooperativas com base no perfil de acesso a canais institucionais (PAA + PNAE), buscando representar os três grupos.</p>
-      </div>
-      <select class="status-select" onchange="saveState()">
-        <option value="planejada" selected>Planejada</option>
-        <option value="pronto">Critérios definidos</option>
-        <option value="aplicacao">Amostra selecionada</option>
-        <option value="analise-feita">Validada</option>
-      </select>
-    </div>
-    <div class="tag-row">
-      <span class="tag">Etapa 4</span>
-      <span class="tag">Obj. 1</span>
-    </div>
-  </div>
+<div class="data-card" data-type="sec" onclick="toggleData(event,this)"><div class="dc-header"><h4>Dados INCRA (SIPRA/SRFA)</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>INCRA-SP / Sistema SIPRA</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel em-andamento" onchange="updSel(this);event.stopPropagation()"><option>Não iniciado</option><option selected>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag sec">Secundário</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Perfil dos assentamentos, número de famílias, área total</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
 
-  <div class="card">
-    <div class="card-header">
-      <div>
-        <h3>Classificação por perfil de acesso a mercados institucionais</h3>
-        <p style="font-size:0.88rem; color:var(--text-mid); margin-top:4px;">Três grupos: acesso contínuo, acesso oscilante, nunca acessaram o PAA. Grupo "nunca" como referência.</p>
-      </div>
-      <select class="status-select" onchange="saveState()">
-        <option value="aplicacao" selected>Em construção</option>
-        <option value="planejada">Planejada</option>
-        <option value="pronto">Critérios definidos</option>
-        <option value="analise-feita">Classificação pronta</option>
-      </select>
-    </div>
-    <div class="tag-row">
-      <span class="tag">Etapa 3</span>
-      <span class="tag">Obj. 1</span>
-      <span class="tag">PAA</span>
-      <span class="tag">PNAE</span>
-      <span class="tag">PPAIS</span>
-    </div>
-    <div class="info-box warn" style="margin-top:12px; margin-bottom:0;">
-      ⚠️ Pendência: definir critério operacional de "acesso contínuo" — contrato todo ano, ou a cada dois anos?
-    </div>
-  </div>
+<div class="data-card" data-type="geo" onclick="toggleData(event,this)"><div class="dc-header"><h4>Shapefiles dos Assentamentos</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>INCRA / ITESP</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag geo">Georreferenciado</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Mapeamento espacial, localização dos lotes, contexto territorial</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
 
-  <div class="section-bar"><h2 style="color:var(--orange);">Em Avaliação</h2></div>
+<div class="data-card" data-type="sec" onclick="toggleData(event,this)"><div class="dc-header"><h4>DAP / CAF</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>MDA / SEAD</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag sec">Secundário</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Acesso a políticas públicas, perfil socioeconômico</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
 
-  <div class="card" style="border-left: 3px dashed var(--orange);">
-    <div class="card-header">
-      <div>
-        <h3 contenteditable="true" data-placeholder="Nome do método em avaliação...">Análise documental das atas e relatórios do PDRS</h3>
-        <p style="font-size:0.88rem; color:var(--text-mid); margin-top:4px;" contenteditable="true" data-placeholder="Descrição e para que serviria...">Codificação e categorização dos documentos do PDRS para complementar os dados secundários.</p>
-      </div>
-      <select class="status-select" onchange="saveState()">
-        <option value="avaliacao" selected>Em avaliação</option>
-        <option value="planejada">Adotada</option>
-        <option value="descartada">Descartada</option>
-      </select>
-    </div>
-    <p style="font-size:0.85rem; color:var(--text-light); margin-top:8px;" contenteditable="true" data-placeholder="Prós, contras, referências...">Referências: Richardson et al., 2012. Pró: complementa dados quantitativos. Contra: volume grande de documentos.</p>
-  </div>
+<div class="data-card" data-type="sec" onclick="toggleData(event,this)"><div class="dc-header"><h4>Dados PAA/PNAE</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>CONAB / FNDE / Transparência</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option>Não iniciado</option><option selected>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag sec">Secundário</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Volume comercializado via compras públicas, valores, frequência</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
 
-  <div class="card" style="border-left: 3px dashed var(--orange);">
-    <div class="card-header">
-      <div>
-        <h3 contenteditable="true" data-placeholder="Nome do método em avaliação..."></h3>
-        <p style="font-size:0.88rem; color:var(--text-mid); margin-top:4px;" contenteditable="true" data-placeholder="Descrição e para que serviria..."></p>
-      </div>
-      <select class="status-select" onchange="saveState()">
-        <option value="avaliacao" selected>Em avaliação</option>
-        <option value="planejada">Adotada</option>
-        <option value="descartada">Descartada</option>
-      </select>
-    </div>
-    <p style="font-size:0.85rem; color:var(--text-light); margin-top:8px;" contenteditable="true" data-placeholder="Prós, contras, referências..."></p>
-  </div>
+<div class="data-card" data-type="quanti" onclick="toggleData(event,this)"><div class="dc-header"><h4>Censo Agropecuário (IBGE)</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>IBGE / SIDRA</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag quanti">Quantitativo</span><span class="dc-tag sec">Secundário</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Contexto municipal, comparação com agricultura familiar em geral</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
+
+<div class="data-card" data-type="quali" onclick="toggleData(event,this)"><div class="dc-header"><h4>Registros Fotográficos / Diário de Campo</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>Coleta primária</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag quali">Qualitativo</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Registro etnográfico, contextualização visual dos SAFs</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
+
+<div class="data-card" data-type="sec" onclick="toggleData(event,this)"><div class="dc-header"><h4>Literatura & Referências</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>Bases acadêmicas (Scopus, SciELO, Web of Science)</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel em-andamento" onchange="updSel(this);event.stopPropagation()"><option>Não iniciado</option><option selected>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag sec">Secundário</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Revisão sistemática, mapeamento de lacunas teóricas</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
 
 </div>
+</section>
 
-<!-- ══════════════════════════════════════ -->
-<!-- ══ PAGE: DADOS ══ -->
-<!-- ══════════════════════════════════════ -->
-<div id="page-dados" class="page">
-  <h1 style="color: var(--green-dark);">Dados</h1>
-  <p class="subtitle">Inventário de bases de dados, status de obtenção e tratamento, e o que cada base permite analisar.</p>
+<!-- SOLICITACOES -->
+<section id="solicitacoes" class="page">
+<h2 class="section-title">Solicitações de Dados</h2>
+<div class="sol-grid" id="sol-container">
 
-  <!-- Kanban summary -->
-  <div class="kanban-row">
-    <div class="kanban-col">
-      <h3>Não iniciadas</h3>
-      <div class="big-num" style="color:var(--text-light);">5</div>
-    </div>
-    <div class="kanban-col">
-      <h3>Solicitadas</h3>
-      <div class="big-num" style="color:var(--yellow);">2</div>
-    </div>
-    <div class="kanban-col">
-      <h3>Em tratamento</h3>
-      <div class="big-num" style="color:var(--orange);">2</div>
-    </div>
-    <div class="kanban-col">
-      <h3>Prontas p/ uso</h3>
-      <div class="big-num" style="color:var(--green);">1</div>
-    </div>
-  </div>
+<div class="sol-card" onclick="toggleSol(event,this)"><div class="sol-header"><h4>Dados PDRS — CATI/SAA</h4><select class="status-sel em-andamento" onchange="updSel(this);event.stopPropagation()"><option>Pendente</option><option selected>Enviado</option><option>Recebido</option><option>Indisponível</option></select><span class="arrow">▼</span></div><div class="sol-body">
+<div class="sol-field"><div class="sol-field-label">Órgão / Contato</div><div contenteditable="true" onblur="saveSolState()">CATI — Coordenadoria de Assistência Técnica</div></div>
+<div class="sol-field"><div class="sol-field-label">Dados Solicitados</div><div contenteditable="true" onblur="saveSolState()">Lista de beneficiários SAF, investimentos por lote, relatórios finais</div></div>
+<div class="sol-field"><div class="sol-field-label">Observações</div><div contenteditable="true" onblur="saveSolState()">Contato feito via orientador</div></div>
+<div class="sol-field"><div class="sol-field-label">Links</div><div class="sol-links"></div><button class="add-link-btn" onclick="addSolLink(this);event.stopPropagation()">+ Adicionar link</button></div>
+</div></div>
 
-  <div class="info-box">
-    💡 <strong>Dica:</strong> Clique em cada base para ver detalhes, fontes e quais análises ela possibilita. Use os filtros abaixo para encontrar bases por tipo de análise.
-  </div>
-
-  <!-- Filters -->
-  <div class="filter-row">
-    <button class="filter-pill active" onclick="filterDados('all')">Todas</button>
-    <button class="filter-pill" onclick="filterDados('quanti')">📊 Quantitativa</button>
-    <button class="filter-pill" onclick="filterDados('geo')">🗺️ Geoespacial</button>
-    <button class="filter-pill" onclick="filterDados('cruzamento')">🔗 Cruzamento</button>
-    <button class="filter-pill" onclick="filterDados('descritiva')">📋 Descritiva</button>
-  </div>
-
-  <!-- ═══ CATEGORIA: Comercialização & Políticas Públicas ═══ -->
-  <div class="dc-category">
-    <div class="dc-cat-icon" style="background:var(--red);color:var(--white);">🏛️</div>
-    <h2 style="color:var(--red);">Comercialização &amp; Políticas Públicas</h2>
-  </div>
-
-  <!-- PPAIS (ITESP) -->
-  <div class="data-card" data-tags="quanti,cruzamento" onclick="toggleCard(this)">
-    <div class="data-card-header">
-      <div class="dc-icon" style="background:#e0e7ff;color:#3730a3;">🏛️</div>
-      <div class="dc-info">
-        <h3>PPAIS — Programa Paulista (ITESP) <span class="badge badge-parcial">Resp. parcial</span></h3>
-        <div class="dc-sub">ITESP/SAA · Planilha Excel · 2022–2026</div>
-      </div>
-      <div class="dc-chevron">▶</div>
-    </div>
-    <div class="data-card-body">
-      <div class="dc-grid">
-        <div class="dc-field"><label>Fonte</label><div class="dc-val" contenteditable="true">ITESP — via ouvidoria (protocolo e-SIC)</div></div>
-        <div class="dc-field"><label>Recorte temporal</label><div class="dc-val" contenteditable="true">2022–nov/2026</div></div>
-        <div class="dc-field"><label>Formato</label><div class="dc-val" contenteditable="true">Planilha Excel — dados por coordenadoria</div></div>
-        <div class="dc-field"><label>Status</label><div class="dc-val" contenteditable="true">Resposta parcial: dados agregados recebidos. Dados por cooperativa solicitados.</div></div>
-      </div>
-      <div class="dc-analyses">
-        <h4>🔬 Análises possíveis</h4>
-        <span class="dc-analysis-tag quanti">📊 Evolução do PPAIS: R$14,3M (2022) → R$102,6M (2026)</span>
-        <span class="dc-analysis-tag cruzamento">🔗 Comparação SAP (69%) vs PAA/PNAE como canal</span>
-        <span class="dc-analysis-tag descritiva">📋 Perfil de compras por coordenadoria (leite ≈48%)</span>
-        <span class="dc-analysis-tag cruzamento">🔗 Cruzamento: cooperativas do escopo × entregas PPAIS</span>
-      </div>
-      <div class="dc-obs" contenteditable="true">Dados recebidos cobrem coordenadorias, não cooperativas individuais. Segunda solicitação enviada pedindo dados desagregados por entidade fornecedora (cooperativas são PJ — dados não protegidos pela LGPD).</div>
-    </div>
-  </div>
-
-  <!-- PAA Compra Simultânea -->
-  <div class="data-card" data-tags="quanti,cruzamento" onclick="toggleCard(this)">
-    <div class="data-card-header">
-      <div class="dc-icon" style="background:#fef3c7;color:#92400e;">📦</div>
-      <div class="dc-info">
-        <h3>Dados PAA — Compra Simultânea <span class="badge" style="background:#dbeafe;color:#1e40af;">Tratando</span></h3>
-        <div class="dc-sub">Conab · Planilha · 2009–2025</div>
-      </div>
-      <div class="dc-chevron">▶</div>
-    </div>
-    <div class="data-card-body">
-      <div class="dc-grid">
-        <div class="dc-field"><label>Fonte</label><div class="dc-val">Plataforma de dados da Conab (ouvidoria)</div></div>
-        <div class="dc-field"><label>Recorte temporal</label><div class="dc-val">2009–2025 — série completa</div></div>
-        <div class="dc-field"><label>Formato</label><div class="dc-val">Planilha Google Sheets</div></div>
-        <div class="dc-field"><label>Status</label><div class="dc-val">Dados recebidos, em tratamento/limpeza</div></div>
-      </div>
-      <div class="dc-analyses">
-        <h4>🔬 Análises possíveis</h4>
-        <span class="dc-analysis-tag quanti">📊 Série temporal (2009–2025): expansão, retração e reconstrução do PAA</span>
-        <span class="dc-analysis-tag cruzamento">🔗 Correlação: oscilações orçamentárias × resistência das associações</span>
-        <span class="dc-analysis-tag quanti">📊 Classificação das cooperativas por perfil de acesso (Obj. 1)</span>
-        <span class="dc-analysis-tag descritiva">📋 Volume, valor e frequência de contratos por organização</span>
-      </div>
-      <div class="dc-obs">Dados disponibilizados pela plataforma de dados da Conab. Base central para a classificação por perfil de acesso ao PAA (contínuo, oscilante, nunca acessaram).</div>
-      <a class="dc-link" href="https://docs.google.com/spreadsheets/d/1OaCBA_ewvDyMqnjrpyksW5d7T8JDLD49/edit" target="_blank" rel="noopener">📎 Abrir planilha →</a>
-    </div>
-  </div>
-
-  <!-- PNAE dados públicos -->
-  <div class="data-card" data-tags="quanti,descritiva" onclick="toggleCard(this)">
-    <div class="data-card-header">
-      <div class="dc-icon" style="background:#fce7f3;color:#9d174d;">🍎</div>
-      <div class="dc-info">
-        <h3>Dados do PNAE <span class="badge" style="background:#f3f4f6;color:#6b7280;">Não iniciada</span></h3>
-        <div class="dc-sub">FNDE / Prefeituras · A obter</div>
-      </div>
-      <div class="dc-chevron">▶</div>
-    </div>
-    <div class="data-card-body">
-      <div class="dc-grid">
-        <div class="dc-field"><label>Fonte</label><div class="dc-val">Portal do FNDE + solicitação a prefeituras dos 12 municípios</div></div>
-        <div class="dc-field"><label>Variáveis disponíveis (públicas)</label><div class="dc-val">Nível municipal apenas — sem detalhamento por cooperativa</div></div>
-        <div class="dc-field"><label>Formato</label><div class="dc-val">Portal web / a solicitar</div></div>
-        <div class="dc-field"><label>Status</label><div class="dc-val">Dados públicos exploráveis; dados municipais a solicitar</div></div>
-      </div>
-      <div class="dc-analyses">
-        <h4>🔬 Análises possíveis</h4>
-        <span class="dc-analysis-tag quanti">📊 % de compra da agricultura familiar por município</span>
-        <span class="dc-analysis-tag cruzamento">🔗 Cruzamento PAA × PNAE: quais cooperativas acessam ambos?</span>
-        <span class="dc-analysis-tag descritiva">📋 Mapeamento da participação das cooperativas do escopo</span>
-      </div>
-      <div class="dc-obs">⚠️ Os dados públicos só especificam a nível municipal e não por cooperativas. Explorar variáveis do portal e solicitar dados desagregados às prefeituras.</div>
-      <a class="dc-link" href="https://www.gov.br/fnde/pt-br/acesso-a-informacao/acoes-e-programas/programas/pnae/consultas/pnae-dados-da-agricultura-familiar" target="_blank" rel="noopener">📎 Portal FNDE →</a>
-    </div>
-  </div>
-
-  <!-- PNAE dados.gov.br -->
-  <div class="data-card" data-tags="quanti,descritiva" onclick="toggleCard(this)">
-    <div class="data-card-header">
-      <div class="dc-icon" style="background:#fce7f3;color:#9d174d;">🏫</div>
-      <div class="dc-info">
-        <h3>PNAE — Execução Orçamentária <span class="badge" style="background:#fef3c7;color:#92400e;">Solicitado</span></h3>
-        <div class="dc-sub">dados.gov.br · A obter</div>
-      </div>
-      <div class="dc-chevron">▶</div>
-    </div>
-    <div class="data-card-body">
-      <div class="dc-grid">
-        <div class="dc-field"><label>Fonte</label><div class="dc-val">Portal de Dados Abertos do Governo Federal</div></div>
-        <div class="dc-field"><label>Conteúdo</label><div class="dc-val">Nº escolas atendidas, nº alunos, recursos repassados a estados/municípios</div></div>
-        <div class="dc-field"><label>Formato</label><div class="dc-val">Dados abertos (CSV)</div></div>
-        <div class="dc-field"><label>Status</label><div class="dc-val">Solicitado / em exploração</div></div>
-      </div>
-      <div class="dc-analyses">
-        <h4>🔬 Análises possíveis</h4>
-        <span class="dc-analysis-tag quanti">📊 Evolução dos repasses PNAE por município do escopo</span>
-        <span class="dc-analysis-tag cruzamento">🔗 Correlação: recursos PNAE × volume de compras da AF local</span>
-        <span class="dc-analysis-tag descritiva">📋 Comparativo entre municípios do escopo</span>
-      </div>
-      <a class="dc-link" href="https://dados.gov.br/dados/conjuntos-dados/execucao-orcamentaria-e-financeira-do-pnae" target="_blank" rel="noopener">📎 dados.gov.br →</a>
-    </div>
-  </div>
-
-  <!-- PNAE Promissão -->
-  <div class="data-card" data-tags="quanti,descritiva" onclick="toggleCard(this)">
-    <div class="data-card-header">
-      <div class="dc-icon" style="background:#fce7f3;color:#9d174d;">📄</div>
-      <div class="dc-info">
-        <h3>Dados PNAE — Promissão <span class="badge" style="background:#fef3c7;color:#92400e;">Solicitado</span></h3>
-        <div class="dc-sub">Prefeitura de Promissão · Aguardando</div>
-      </div>
-      <div class="dc-chevron">▶</div>
-    </div>
-    <div class="data-card-body">
-      <div class="dc-grid">
-        <div class="dc-field"><label>Fonte</label><div class="dc-val">Prefeitura Municipal de Promissão</div></div>
-        <div class="dc-field"><label>Relevância</label><div class="dc-val">Município do PA Fazenda Reunidas — um dos assentamentos do escopo</div></div>
-        <div class="dc-field"><label>Formato</label><div class="dc-val">A definir</div></div>
-        <div class="dc-field"><label>Status</label><div class="dc-val">Solicitado, aguardando retorno</div></div>
-      </div>
-      <div class="dc-analyses">
-        <h4>🔬 Análises possíveis</h4>
-        <span class="dc-analysis-tag descritiva">📋 Detalhamento das chamadas públicas do PNAE em Promissão</span>
-        <span class="dc-analysis-tag cruzamento">🔗 Vinculação: cooperativas do PA Fazenda Reunidas × contratos PNAE</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ CATEGORIA: Caracterização Territorial ═══ -->
-  <div class="dc-category">
-    <div class="dc-cat-icon" style="background:var(--green);color:var(--white);">🌱</div>
-    <h2 style="color:var(--green);">Caracterização Territorial &amp; SAFs</h2>
-  </div>
-
-  <!-- IBGE Censo Agropecuário -->
-  <div class="data-card" data-tags="quanti,descritiva,geo" onclick="toggleCard(this)">
-    <div class="data-card-header">
-      <div class="dc-icon" style="background:#d1fae5;color:#065f46;">📊</div>
-      <div class="dc-info">
-        <h3>IBGE — Censo Agropecuário 2017 <span class="badge" style="background:#d1fae5;color:#065f46;">Pronta ✓</span></h3>
-        <div class="dc-sub">IBGE · Planilha · Municípios do escopo</div>
-      </div>
-      <div class="dc-chevron">▶</div>
-    </div>
-    <div class="data-card-body">
-      <div class="dc-grid">
-        <div class="dc-field"><label>Fonte</label><div class="dc-val">IBGE — tabelas do Censo Agropecuário 2017</div></div>
-        <div class="dc-field"><label>Recorte</label><div class="dc-val">Municípios do escopo da pesquisa</div></div>
-        <div class="dc-field"><label>Formato</label><div class="dc-val">Planilha Google Sheets — pronta para uso</div></div>
-        <div class="dc-field"><label>Status</label><div class="dc-val">✅ Dados prontos para uso</div></div>
-      </div>
-      <div class="dc-analyses">
-        <h4>🔬 Análises possíveis</h4>
-        <span class="dc-analysis-tag descritiva">📋 Perfil produtivo dos municípios: área, produção, nº estabelecimentos</span>
-        <span class="dc-analysis-tag quanti">📊 % produção orgânica (apenas 4,8% nos SAFs — oportunidade de política)</span>
-        <span class="dc-analysis-tag quanti">📊 ATER: 45% dos SAFs usam ATER própria vs 9% geral</span>
-        <span class="dc-analysis-tag geo">🗺️ Mapeamento por código IBGE dos municípios</span>
-        <span class="dc-analysis-tag cruzamento">🔗 Comparativo: SAFs vs agricultura convencional nos assentamentos</span>
-      </div>
-      <div class="dc-obs">Insights já extraídos: produção orgânica quase inexistente (4,8%), ATER própria como diferencial, baixa irrigação, agroindústria concentrada em queijo (164 estab.).</div>
-      <a class="dc-link" href="https://docs.google.com/spreadsheets/d/1gxfKMRyrmIBjzFr1Ma3b99fqbrsF7jlH/edit" target="_blank" rel="noopener">📎 Abrir planilha →</a>
-    </div>
-  </div>
-
-  <!-- CAF -->
-  <div class="data-card" data-tags="descritiva,quanti" onclick="toggleCard(this)">
-    <div class="data-card-header">
-      <div class="dc-icon" style="background:#e0e7ff;color:#3730a3;">👨‍🌾</div>
-      <div class="dc-info">
-        <h3>CAF — Cadastro da Agricultura Familiar <span class="badge" style="background:#f3f4f6;color:#6b7280;">Não iniciada</span></h3>
-        <div class="dc-sub">MDA · Planilha</div>
-      </div>
-      <div class="dc-chevron">▶</div>
-    </div>
-    <div class="data-card-body">
-      <div class="dc-grid">
-        <div class="dc-field"><label>Fonte</label><div class="dc-val">Ministério do Desenvolvimento Agrário (MDA)</div></div>
-        <div class="dc-field"><label>Conteúdo</label><div class="dc-val">Cadastro de agricultores familiares</div></div>
-        <div class="dc-field"><label>Formato</label><div class="dc-val">Planilha Google Sheets</div></div>
-        <div class="dc-field"><label>Status</label><div class="dc-val">Dados disponíveis, exploração não iniciada</div></div>
-      </div>
-      <div class="dc-analyses">
-        <h4>🔬 Análises possíveis</h4>
-        <span class="dc-analysis-tag descritiva">📋 Caracterização da agricultura familiar nos assentamentos do escopo</span>
-        <span class="dc-analysis-tag quanti">📊 Perfil socioeconômico: nº famílias, atividades produtivas</span>
-        <span class="dc-analysis-tag cruzamento">🔗 Cruzamento com dados do PAA e PNAE por família/cooperativa</span>
-      </div>
-      <div class="dc-obs">Vale a pena explorar para caracterizar a agricultura familiar nos assentamentos.</div>
-      <a class="dc-link" href="https://docs.google.com/spreadsheets/d/1pajMEnrC2HPb09oAkgz1mL_kwcF00Pkr/edit" target="_blank" rel="noopener">📎 Abrir planilha →</a>
-    </div>
-  </div>
-
-  <!-- Dados Assentamentos + AFLORA -->
-  <div class="data-card" data-tags="descritiva,quanti,cruzamento" onclick="toggleCard(this)">
-    <div class="data-card-header">
-      <div class="dc-icon" style="background:#fef3c7;color:#92400e;">🏘️</div>
-      <div class="dc-info">
-        <h3>Assentamentos + Compilado AFLORA <span class="badge" style="background:#f3f4f6;color:#6b7280;">Não iniciada</span></h3>
-        <div class="dc-sub">INCRA / AFLORA · A solicitar (Carol)</div>
-      </div>
-      <div class="dc-chevron">▶</div>
-    </div>
-    <div class="data-card-body">
-      <div class="dc-grid">
-        <div class="dc-field"><label>Fonte</label><div class="dc-val">INCRA-SP + compilado do projeto AFLORA (FAPESP)</div></div>
-        <div class="dc-field"><label>O que procurar</label><div class="dc-val">Total de famílias, quantas acessaram o PDRS, quantos SAFs são de mulheres, cooperativas</div></div>
-        <div class="dc-field"><label>Formato</label><div class="dc-val">A definir</div></div>
-        <div class="dc-field"><label>Status</label><div class="dc-val">⚠️ Pedir para a Carol</div></div>
-      </div>
-      <div class="dc-analyses">
-        <h4>🔬 Análises possíveis</h4>
-        <span class="dc-analysis-tag descritiva">📋 Caracterização dos 14 assentamentos: nº famílias, estrutura</span>
-        <span class="dc-analysis-tag quanti">📊 Taxa de adesão ao PDRS por assentamento</span>
-        <span class="dc-analysis-tag quanti">📊 Recorte de gênero: SAFs conduzidos por mulheres</span>
-        <span class="dc-analysis-tag cruzamento">🔗 Vinculação: famílias PDRS × cooperativas × acesso PAA</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- PDRS Impacto -->
-  <div class="data-card" data-tags="quanti,descritiva" onclick="toggleCard(this)">
-    <div class="data-card-header">
-      <div class="dc-icon" style="background:#e0e7ff;color:#3730a3;">📈</div>
-      <div class="dc-info">
-        <h3>Análise de Impacto — PDRS <span class="badge" style="background:#f3f4f6;color:#6b7280;">Não iniciada</span></h3>
-        <div class="dc-sub">ESALQ/INCRA · Planilha</div>
-      </div>
-      <div class="dc-chevron">▶</div>
-    </div>
-    <div class="data-card-body">
-      <div class="dc-grid">
-        <div class="dc-field"><label>Fonte</label><div class="dc-val">Pesquisa ESALQ/INCRA — avaliação do PDRS/Microbacias II</div></div>
-        <div class="dc-field"><label>Conteúdo</label><div class="dc-val">Dados de impacto do programa nos assentamentos</div></div>
-        <div class="dc-field"><label>Formato</label><div class="dc-val">Planilha Google Sheets</div></div>
-        <div class="dc-field"><label>Status</label><div class="dc-val">Dados disponíveis, exploração não iniciada</div></div>
-      </div>
-      <div class="dc-analyses">
-        <h4>🔬 Análises possíveis</h4>
-        <span class="dc-analysis-tag quanti">📊 Indicadores de impacto: antes × depois do PDRS</span>
-        <span class="dc-analysis-tag descritiva">📋 Legado do programa: o que permaneceu após o fim do suporte</span>
-        <span class="dc-analysis-tag cruzamento">🔗 Correlação: impacto do PDRS × consolidação atual dos SAFs</span>
-      </div>
-      <a class="dc-link" href="https://docs.google.com/spreadsheets/d/1U3jNvU2ntUI2PYKvmXeSnPZStZhydWPA/edit" target="_blank" rel="noopener">📎 Abrir planilha →</a>
-    </div>
-  </div>
-
-  <!-- ═══ CATEGORIA: Dados Geoespaciais ═══ -->
-  <div class="dc-category">
-    <div class="dc-cat-icon" style="background:var(--yellow);color:var(--brown);">🗺️</div>
-    <h2 style="color:var(--yellow);">Dados Geoespaciais</h2>
-  </div>
-
-  <!-- IBGE malha fundiária -->
-  <div class="data-card" data-tags="geo" onclick="toggleCard(this)">
-    <div class="data-card-header">
-      <div class="dc-icon" style="background:#d1fae5;color:#065f46;">🌐</div>
-      <div class="dc-info">
-        <h3>IBGE — Malha Fundiária <span class="badge" style="background:#f3f4f6;color:#6b7280;">Não iniciada</span></h3>
-        <div class="dc-sub">IBGE Geociências · Shapefile</div>
-      </div>
-      <div class="dc-chevron">▶</div>
-    </div>
-    <div class="data-card-body">
-      <div class="dc-grid">
-        <div class="dc-field"><label>Fonte</label><div class="dc-val">IBGE — Downloads de Geociências</div></div>
-        <div class="dc-field"><label>Conteúdo</label><div class="dc-val">Malha fundiária georreferenciada</div></div>
-        <div class="dc-field"><label>Formato</label><div class="dc-val">Shapefile / Geojson</div></div>
-        <div class="dc-field"><label>Status</label><div class="dc-val">Disponível para download</div></div>
-      </div>
-      <div class="dc-analyses">
-        <h4>🔬 Análises possíveis</h4>
-        <span class="dc-analysis-tag geo">🗺️ Mapeamento dos assentamentos e suas coordenadas</span>
-        <span class="dc-analysis-tag geo">🗺️ Sobreposição: malha fundiária × áreas de SAF</span>
-      </div>
-      <a class="dc-link" href="https://www.ibge.gov.br/geociencias/downloads-geociencias.html" target="_blank" rel="noopener">📎 IBGE Geociências →</a>
-    </div>
-  </div>
-
-  <!-- Cartas da Terra -->
-  <div class="data-card" data-tags="geo" onclick="toggleCard(this)">
-    <div class="data-card-header">
-      <div class="dc-icon" style="background:#d1fae5;color:#065f46;">🗂️</div>
-      <div class="dc-info">
-        <h3>Cartas da Terra — Malha Fundiária <span class="badge" style="background:#f3f4f6;color:#6b7280;">Não iniciada</span></h3>
-        <div class="dc-sub">Plataforma Cartas da Terra</div>
-      </div>
-      <div class="dc-chevron">▶</div>
-    </div>
-    <div class="data-card-body">
-      <div class="dc-grid">
-        <div class="dc-field"><label>Fonte</label><div class="dc-val">Plataforma Cartas da Terra</div></div>
-        <div class="dc-field"><label>Conteúdo</label><div class="dc-val">Malha fundiária com recorte rural</div></div>
-        <div class="dc-field"><label>Formato</label><div class="dc-val">Plataforma web / exportável</div></div>
-        <div class="dc-field"><label>Status</label><div class="dc-val">Disponível para exploração</div></div>
-      </div>
-      <div class="dc-analyses">
-        <h4>🔬 Análises possíveis</h4>
-        <span class="dc-analysis-tag geo">🗺️ Localização e perímetro dos assentamentos</span>
-        <span class="dc-analysis-tag geo">🗺️ Integração com dados do IBGE por código municipal</span>
-      </div>
-      <a class="dc-link" href="https://plataforma.cartasdaterra.com.br/" target="_blank" rel="noopener">📎 Cartas da Terra →</a>
-    </div>
-  </div>
-
-  <!-- ═══ UNIVERSO DA PESQUISA ═══ -->
-  <div class="section-bar"><h2 style="color:var(--green);">Universo da Pesquisa</h2></div>
-
-  <div class="info-box">
-    <strong>14 assentamentos</strong> federais de SP que participaram do PDRS · <strong>12 municípios</strong> · <strong>17 cooperativas/associações</strong> executoras · Todas ainda ativas.
-  </div>
-
-  <div class="data-table-wrap">
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>Assentamento</th>
-          <th>Município</th>
-          <th>Grupo PAA</th>
-          <th>Amostra?</th>
-          <th>Dados coletados</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>PA Chico Mendes</strong></td><td>Araçatuba</td><td><select class="status-select" onchange="saveState()"><option>A classificar</option><option>Contínuo</option><option>Oscilante</option><option>Nunca acessou</option></select></td><td><input type="checkbox" onchange="saveState()"></td><td contenteditable="true" data-placeholder="—"></td></tr>
-        <tr><td><strong>PA Fazenda Reunidas</strong></td><td>Promissão</td><td><select class="status-select" onchange="saveState()"><option>A classificar</option><option>Contínuo</option><option>Oscilante</option><option>Nunca acessou</option></select></td><td><input type="checkbox" onchange="saveState()"></td><td contenteditable="true" data-placeholder="—"></td></tr>
-        <tr><td><strong>PDS da Barra</strong></td><td>Ribeirão Preto</td><td><select class="status-select" onchange="saveState()"><option>A classificar</option><option>Contínuo</option><option>Oscilante</option><option>Nunca acessou</option></select></td><td><input type="checkbox" onchange="saveState()"></td><td contenteditable="true" data-placeholder="—"></td></tr>
-        <tr><td><strong>PDS Sete Tiaraju</strong></td><td>Serrana / Serra Azul</td><td><select class="status-select" onchange="saveState()"><option>A classificar</option><option>Contínuo</option><option>Oscilante</option><option>Nunca acessou</option></select></td><td><input type="checkbox" onchange="saveState()"></td><td contenteditable="true" data-placeholder="—"></td></tr>
-        <tr><td><strong>PA Dandara</strong></td><td>Guarantã</td><td><select class="status-select" onchange="saveState()"><option>A classificar</option><option>Contínuo</option><option>Oscilante</option><option>Nunca acessou</option></select></td><td><input type="checkbox" onchange="saveState()"></td><td contenteditable="true" data-placeholder="—"></td></tr>
-        <tr><td><strong>PA Simon Bolívar</strong></td><td>Getulina</td><td><select class="status-select" onchange="saveState()"><option>A classificar</option><option>Contínuo</option><option>Oscilante</option><option>Nunca acessou</option></select></td><td><input type="checkbox" onchange="saveState()"></td><td contenteditable="true" data-placeholder="—"></td></tr>
-        <tr><td><strong>PA Engenho</strong></td><td>Teodoro Sampaio</td><td><select class="status-select" onchange="saveState()"><option>A classificar</option><option>Contínuo</option><option>Oscilante</option><option>Nunca acessou</option></select></td><td><input type="checkbox" onchange="saveState()"></td><td contenteditable="true" data-placeholder="—"></td></tr>
-        <tr><td><strong>PA Água Sumida</strong></td><td>Teodoro Sampaio</td><td><select class="status-select" onchange="saveState()"><option>A classificar</option><option>Contínuo</option><option>Oscilante</option><option>Nunca acessou</option></select></td><td><input type="checkbox" onchange="saveState()"></td><td contenteditable="true" data-placeholder="—"></td></tr>
-        <tr><td><strong>PA Antônio Conselheiro</strong></td><td>Borborema</td><td><select class="status-select" onchange="saveState()"><option>A classificar</option><option>Contínuo</option><option>Oscilante</option><option>Nunca acessou</option></select></td><td><input type="checkbox" onchange="saveState()"></td><td contenteditable="true" data-placeholder="—"></td></tr>
-        <tr><td><strong>PA Ipanema</strong></td><td>Iperó</td><td><select class="status-select" onchange="saveState()"><option>A classificar</option><option>Contínuo</option><option>Oscilante</option><option>Nunca acessou</option></select></td><td><input type="checkbox" onchange="saveState()"></td><td contenteditable="true" data-placeholder="—"></td></tr>
-        <tr><td><strong>PA 23 de Maio</strong></td><td>Itapetininga</td><td><select class="status-select" onchange="saveState()"><option>A classificar</option><option>Contínuo</option><option>Oscilante</option><option>Nunca acessou</option></select></td><td><input type="checkbox" onchange="saveState()"></td><td contenteditable="true" data-placeholder="—"></td></tr>
-        <tr><td><strong>PA Carlos Lamarca</strong></td><td>Itapeva</td><td><select class="status-select" onchange="saveState()"><option>A classificar</option><option>Contínuo</option><option>Oscilante</option><option>Nunca acessou</option></select></td><td><input type="checkbox" onchange="saveState()"></td><td contenteditable="true" data-placeholder="—"></td></tr>
-        <tr><td><strong>PA Nova Esperança</strong></td><td>Euclides da Cunha Paulista</td><td><select class="status-select" onchange="saveState()"><option>A classificar</option><option>Contínuo</option><option>Oscilante</option><option>Nunca acessou</option></select></td><td><input type="checkbox" onchange="saveState()"></td><td contenteditable="true" data-placeholder="—"></td></tr>
-        <tr><td><strong>PA Margarida Alves</strong></td><td>Mirante do Paranapanema</td><td><select class="status-select" onchange="saveState()"><option>A classificar</option><option>Contínuo</option><option>Oscilante</option><option>Nunca acessou</option></select></td><td><input type="checkbox" onchange="saveState()"></td><td contenteditable="true" data-placeholder="—"></td></tr>
-      </tbody>
-    </table>
-  </div>
+<div class="sol-card" onclick="toggleSol(event,this)"><div class="sol-header"><h4>Dados SIPRA — INCRA-SP</h4><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Pendente</option><option>Enviado</option><option>Recebido</option><option>Indisponível</option></select><span class="arrow">▼</span></div><div class="sol-body">
+<div class="sol-field"><div class="sol-field-label">Órgão / Contato</div><div contenteditable="true" onblur="saveSolState()">INCRA Superintendência SP</div></div>
+<div class="sol-field"><div class="sol-field-label">Dados Solicitados</div><div contenteditable="true" onblur="saveSolState()">Relação de beneficiários, dados cadastrais dos assentamentos</div></div>
+<div class="sol-field"><div class="sol-field-label">Observações</div><div contenteditable="true" onblur="saveSolState()">—</div></div>
+<div class="sol-field"><div class="sol-field-label">Links</div><div class="sol-links"></div><button class="add-link-btn" onclick="addSolLink(this);event.stopPropagation()">+ Adicionar link</button></div>
+</div></div>
 
 </div>
-
-<!-- ══════════════════════════════════════ -->
-<!-- ══ PAGE: SOLICITAÇÕES ══ -->
-<!-- ══════════════════════════════════════ -->
-<div id="page-solicitacoes" class="page">
-  <h1 style="color: var(--orange);">Solicitações de Dados</h1>
-  <p class="subtitle">Acompanhamento dos pedidos de dados — status, respostas, insights e conexão com a pesquisa. Todos os campos são editáveis.</p>
-
-  <div class="kanban-row">
-    <div class="kanban-col">
-      <h3>Enviadas</h3>
-      <div class="big-num" style="color:var(--green);">3</div>
-    </div>
-    <div class="kanban-col">
-      <h3>Aguardando</h3>
-      <div class="big-num" style="color:var(--yellow);">1</div>
-    </div>
-    <div class="kanban-col">
-      <h3>Resp. parcial</h3>
-      <div class="big-num" style="color:var(--orange);">1</div>
-    </div>
-    <div class="kanban-col">
-      <h3>Completas</h3>
-      <div class="big-num" style="color:var(--green-dark);">1</div>
-    </div>
-  </div>
-
-  <div class="info-box">
-    💡 Clique em cada solicitação para ver detalhes. Todos os textos são editáveis — clique para alterar. Use os campos de link para salvar URLs de planilhas e sites.
-  </div>
-
-  <!-- PPAIS -->
-  <div class="sol-card open" onclick="toggleSol(event, this)">
-    <div class="sol-header">
-      <div class="sol-icon" style="background:#e0e7ff;color:#3730a3;">🏛️</div>
-      <div class="sol-info">
-        <h3 contenteditable="true">PPAIS — Programa Paulista da Agricultura de Interesse Social</h3>
-        <div class="sol-meta" contenteditable="true">ITESP/SAA · Ouvidoria (e-SIC) · Enviada nov/2026</div>
-      </div>
-      <span class="badge badge-resp-parcial">Resp. parcial</span>
-      <div class="sol-chevron">▶</div>
-    </div>
-    <div class="sol-body">
-      <div class="sol-section">
-        <h4>📋 O que foi solicitado</h4>
-        <div class="sol-content" contenteditable="true" data-placeholder="Descreva o que foi pedido...">Relatório do PPAIS com dados de entregas de cooperativas da agricultura familiar em assentamentos federais de SP. Interesse nos dados por entidade fornecedora (cooperativa/associação), produtos e valores.</div>
-      </div>
-      <div class="sol-section">
-        <h4>📥 O que foi recebido</h4>
-        <div class="sol-content" contenteditable="true" data-placeholder="O que chegou até agora...">Planilha Excel com dados agregados por coordenadoria (EDR), não por cooperativa individual. Cobre 2022–nov/2026. Inclui: município do beneficiário, coordenadoria, modalidade (SAP, Alimenta SP, Cozinha Paulista), produto e valor.</div>
-      </div>
-      <div class="sol-section">
-        <h4>💡 Insights extraídos</h4>
-        <div class="sol-content" contenteditable="true" data-placeholder="Principais descobertas...">• Crescimento expressivo: R$14,3M (2022) → R$102,6M (2026 até nov)<br>• SAP é a modalidade dominante (69% do total)<br>• Coordenadoria Croeste: maior compradora<br>• Leite representa ~48% das compras no SAP<br>• Dados confirmam que o PPAIS é hoje um canal relevante para cooperativas da reforma agrária</div>
-      </div>
-      <div class="sol-section">
-        <h4>🔬 Como usar na pesquisa</h4>
-        <div class="sol-content" contenteditable="true" data-placeholder="Conexão com a pesquisa...">• Comparar volume PPAIS com PAA/PNAE como canal de escoamento alternativo<br>• Identificar quais cooperativas do escopo entregam via PPAIS (precisa dos dados por cooperativa)<br>• Triangular com dados do PAA para verificar se cooperativas que perderam PAA migraram para o PPAIS<br>• Argumento para a dissertação: o PPAIS como política estadual que parcialmente compensou a retração federal</div>
-      </div>
-      <div class="sol-section">
-        <h4>⏭️ Próximos passos</h4>
-        <div class="sol-content" contenteditable="true" data-placeholder="O que ainda precisa ser feito...">Enviado segundo pedido solicitando dados desagregados por entidade fornecedora (cooperativa). Cooperativas são PJ, então dados não são protegidos pela LGPD. Aguardando resposta.</div>
-      </div>
-      <div class="sol-section">
-        <h4>🔗 Links e arquivos</h4>
-        <div class="sol-links" data-sol="ppais">
-          <div class="sol-link-row">
-            <input type="text" placeholder="Nome do link" value="Planilha PPAIS recebida" onchange="saveSolState()">
-            <input type="url" placeholder="https://..." onchange="saveSolState()">
-            <a class="sol-link-open" onclick="openSolLink(this)" title="Abrir">↗</a>
-            <button class="sol-link-del" onclick="removeSolLink(this)" title="Remover">×</button>
-          </div>
-          <button class="sol-add-link" onclick="addSolLink(this)">+ Adicionar link</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PAA / Conab -->
-  <div class="sol-card" onclick="toggleSol(event, this)">
-    <div class="sol-header">
-      <div class="sol-icon" style="background:#fef3c7;color:#92400e;">📦</div>
-      <div class="sol-info">
-        <h3 contenteditable="true">PAA — Compra Simultânea (Conab)</h3>
-        <div class="sol-meta" contenteditable="true">Conab · Plataforma de dados / ouvidoria · Recebido 2026</div>
-      </div>
-      <span class="badge badge-resp-completa">Completa</span>
-      <div class="sol-chevron">▶</div>
-    </div>
-    <div class="sol-body">
-      <div class="sol-section">
-        <h4>📋 O que foi solicitado</h4>
-        <div class="sol-content" contenteditable="true" data-placeholder="Descreva o que foi pedido...">Dados completos do PAA Compra Simultânea para assentamentos federais de SP — série histórica 2009–2025, incluindo organizações executoras, produtos, valores e contratos.</div>
-      </div>
-      <div class="sol-section">
-        <h4>📥 O que foi recebido</h4>
-        <div class="sol-content" contenteditable="true" data-placeholder="O que chegou até agora...">Planilha completa com série 2009–2025. Contém: organização executora, município, produtos, valores, ano do contrato. Base central para a classificação das cooperativas.</div>
-      </div>
-      <div class="sol-section">
-        <h4>💡 Insights extraídos</h4>
-        <div class="sol-content" contenteditable="true" data-placeholder="Principais descobertas...">• Série completa permite ver a expansão (até 2013), retração (2014–2020) e reconstrução parcial (2021+)<br>• Permite classificar cada cooperativa por perfil de acesso: contínuo, oscilante, nunca acessaram<br>• Base para o Objetivo Específico 1 da dissertação</div>
-      </div>
-      <div class="sol-section">
-        <h4>🔬 Como usar na pesquisa</h4>
-        <div class="sol-content" contenteditable="true" data-placeholder="Conexão com a pesquisa...">• Classificação das 17 cooperativas por perfil de acesso ao PAA (Obj. 1)<br>• Série temporal para contextualizar a retração das compras públicas<br>• Cruzamento com PNAE e PPAIS para mapa completo de canais institucionais<br>• Seleção da amostra intencional (variação máxima entre perfis)</div>
-      </div>
-      <div class="sol-section">
-        <h4>🔗 Links e arquivos</h4>
-        <div class="sol-links" data-sol="paa">
-          <div class="sol-link-row">
-            <input type="text" placeholder="Nome do link" value="Planilha PAA Conab" onchange="saveSolState()">
-            <input type="url" placeholder="https://..." value="https://docs.google.com/spreadsheets/d/1OaCBA_ewvDyMqnjrpyksW5d7T8JDLD49/edit" onchange="saveSolState()">
-            <a class="sol-link-open" onclick="openSolLink(this)" title="Abrir">↗</a>
-            <button class="sol-link-del" onclick="removeSolLink(this)" title="Remover">×</button>
-          </div>
-          <button class="sol-add-link" onclick="addSolLink(this)">+ Adicionar link</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PNAE Prefeituras -->
-  <div class="sol-card" onclick="toggleSol(event, this)">
-    <div class="sol-header">
-      <div class="sol-icon" style="background:#fce7f3;color:#9d174d;">🍎</div>
-      <div class="sol-info">
-        <h3 contenteditable="true">PNAE — Dados municipais (12 prefeituras)</h3>
-        <div class="sol-meta" contenteditable="true">Prefeituras dos 12 municípios · E-mail/ofício · Aguardando</div>
-      </div>
-      <span class="badge badge-aguardando">Aguardando</span>
-      <div class="sol-chevron">▶</div>
-    </div>
-    <div class="sol-body">
-      <div class="sol-section">
-        <h4>📋 O que foi solicitado</h4>
-        <div class="sol-content" contenteditable="true" data-placeholder="Descreva o que foi pedido...">Dados das chamadas públicas do PNAE desagregados por fornecedor (cooperativa/associação), com produtos, valores e anos. Necessário porque os dados públicos do FNDE só vão até o nível municipal.</div>
-      </div>
-      <div class="sol-section">
-        <h4>📥 O que foi recebido</h4>
-        <div class="sol-content" contenteditable="true" data-placeholder="O que chegou até agora...">Aguardando retorno das prefeituras.</div>
-      </div>
-      <div class="sol-section">
-        <h4>🔬 Como usar na pesquisa</h4>
-        <div class="sol-content" contenteditable="true" data-placeholder="Conexão com a pesquisa...">• Cruzamento PAA × PNAE: quais cooperativas acessam ambos os canais?<br>• Completar o mapa de canais institucionais por cooperativa<br>• Essencial para a classificação por perfil de acesso (Obj. 1)</div>
-      </div>
-      <div class="sol-section">
-        <h4>🔗 Links e arquivos</h4>
-        <div class="sol-links" data-sol="pnae-pref">
-          <div class="sol-link-row">
-            <input type="text" placeholder="Nome do link" onchange="saveSolState()">
-            <input type="url" placeholder="https://..." onchange="saveSolState()">
-            <a class="sol-link-open" onclick="openSolLink(this)" title="Abrir">↗</a>
-            <button class="sol-link-del" onclick="removeSolLink(this)" title="Remover">×</button>
-          </div>
-          <button class="sol-add-link" onclick="addSolLink(this)">+ Adicionar link</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PNAE Promissão -->
-  <div class="sol-card" onclick="toggleSol(event, this)">
-    <div class="sol-header">
-      <div class="sol-icon" style="background:#fce7f3;color:#9d174d;">📄</div>
-      <div class="sol-info">
-        <h3 contenteditable="true">PNAE — Promissão (PA Fazenda Reunidas)</h3>
-        <div class="sol-meta" contenteditable="true">Prefeitura de Promissão · E-mail · Aguardando</div>
-      </div>
-      <span class="badge badge-aguardando">Aguardando</span>
-      <div class="sol-chevron">▶</div>
-    </div>
-    <div class="sol-body">
-      <div class="sol-section">
-        <h4>📋 O que foi solicitado</h4>
-        <div class="sol-content" contenteditable="true" data-placeholder="Descreva o que foi pedido...">Dados específicos do PNAE de Promissão — chamadas públicas, cooperativas fornecedoras do PA Fazenda Reunidas, produtos e valores.</div>
-      </div>
-      <div class="sol-section">
-        <h4>📥 O que foi recebido</h4>
-        <div class="sol-content" contenteditable="true" data-placeholder="O que chegou até agora...">Aguardando retorno.</div>
-      </div>
-      <div class="sol-section">
-        <h4>🔬 Como usar na pesquisa</h4>
-        <div class="sol-content" contenteditable="true" data-placeholder="Conexão com a pesquisa...">• Detalhamento das chamadas públicas do PNAE em Promissão<br>• Vinculação: cooperativas do PA Fazenda Reunidas × contratos PNAE</div>
-      </div>
-      <div class="sol-section">
-        <h4>🔗 Links e arquivos</h4>
-        <div class="sol-links" data-sol="pnae-prom">
-          <div class="sol-link-row">
-            <input type="text" placeholder="Nome do link" onchange="saveSolState()">
-            <input type="url" placeholder="https://..." onchange="saveSolState()">
-            <a class="sol-link-open" onclick="openSolLink(this)" title="Abrir">↗</a>
-            <button class="sol-link-del" onclick="removeSolLink(this)" title="Remover">×</button>
-          </div>
-          <button class="sol-add-link" onclick="addSolLink(this)">+ Adicionar link</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Adicionar nova solicitação -->
-  <div class="sol-add-card" onclick="addSolCard()">
-    <div style="font-size:2rem;margin-bottom:8px;">+</div>
-    <div style="font-weight:600;">Adicionar nova solicitação</div>
-  </div>
-
-</div>
-
-</div><!-- /main-scroll -->
+<button class="add-sol-btn" onclick="addSolCard()">+ Nova Solicitação</button>
+</section>
 
 <script>
-// ── Navigation ──
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  const page = document.getElementById('page-' + id);
-  if (page) page.classList.add('active');
-  const btns = document.querySelectorAll('.nav-btn');
-  const map = { home: 0, objetivos: 1, etapas: 2, metodos: 3, dados: 4, solicitacoes: 5 };
-  if (map[id] !== undefined && btns[map[id]]) btns[map[id]].classList.add('active');
-  document.querySelector('.main-scroll').scrollTop = 0;
-  // hash routing
-  if (id !== 'home') location.hash = id; else if (location.hash) history.replaceState(null, '', location.pathname);
+/* NAV */
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+btn.classList.add('active');
 }
-
-// ── Hash routing ──
-function routeFromHash() {
-  const h = location.hash.replace('#', '');
-  if (h && document.getElementById('page-' + h)) showPage(h);
+/* STATUS SELECT */
+function updSel(el){
+el.className='status-sel';
+var v=el.value||el.options[el.selectedIndex].text;
+if(v==='Concluído'||v==='Recebido') el.classList.add('concluido');
+else if(v==='Em andamento'||v==='Enviado') el.classList.add('em-andamento');
+else el.classList.add('nao-iniciado');
+saveState();
 }
-window.addEventListener('hashchange', routeFromHash);
-routeFromHash();
-
-// ── Timeline dot update ──
-function updateTimeline(sel) {
-  const item = sel.closest('.tl-item');
-  const dot = item.querySelector('.tl-dot');
-  dot.className = 'tl-dot ' + sel.value;
-  // update badge
-  const badge = item.querySelector('.badge');
-  if (badge) {
-    const labels = { done: 'Concluída', current: 'Em andamento', pending: 'Não iniciada', blocked: 'Bloqueada' };
-    const classes = { done: 'badge-concluido', current: 'badge-andamento', pending: 'badge-rascunho', blocked: 'badge-bloqueado' };
-    badge.textContent = labels[sel.value] || sel.value;
-    badge.className = 'badge ' + (classes[sel.value] || '');
-  }
-  saveState();
+/* DATA CARDS */
+function toggleData(e,card){
+if(e.target.tagName==='SELECT'||e.target.tagName==='OPTION'||e.target.isContentEditable) return;
+card.classList.toggle('open');
 }
-
-// ── Persistence (best-effort localStorage) ──
-function saveState() {
-  try {
-    const state = { selects: [], checks: [], edits: [] };
-    document.querySelectorAll('.status-select').forEach((s, i) => {
-      state.selects.push(s.value);
-    });
-    document.querySelectorAll('input[type="checkbox"]').forEach((c, i) => {
-      state.checks.push(c.checked);
-    });
-    document.querySelectorAll('[contenteditable]').forEach((e, i) => {
-      state.edits.push(e.innerHTML);
-    });
-    localStorage.setItem('mestrado-painel', JSON.stringify(state));
-  } catch(e) {}
+function filterData(type,btn){
+document.querySelectorAll('.filter-pill').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('.data-card').forEach(c=>{
+if(type==='all') c.style.display='';
+else c.style.display=c.dataset.type===type?'':'none';
+});
 }
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem('mestrado-painel');
-    if (!raw) return;
-    const state = JSON.parse(raw);
-    if (state.selects) {
-      document.querySelectorAll('.status-select').forEach((s, i) => {
-        if (state.selects[i] !== undefined) {
-          s.value = state.selects[i];
-          // trigger timeline update if applicable
-          if (s.dataset.step) {
-            const item = s.closest('.tl-item');
-            if (item) {
-              const dot = item.querySelector('.tl-dot');
-              if (dot) dot.className = 'tl-dot ' + s.value;
-              const badge = item.querySelector('.badge');
-              if (badge) {
-                const labels = { done: 'Concluída', current: 'Em andamento', pending: 'Não iniciada', blocked: 'Bloqueada' };
-                const classes = { done: 'badge-concluido', current: 'badge-andamento', pending: 'badge-rascunho', blocked: 'badge-bloqueado' };
-                badge.textContent = labels[s.value] || s.value;
-                badge.className = 'badge ' + (classes[s.value] || '');
-              }
-            }
-          }
-        }
-      });
-    }
-    if (state.checks) {
-      document.querySelectorAll('input[type="checkbox"]').forEach((c, i) => {
-        if (state.checks[i] !== undefined) c.checked = state.checks[i];
-      });
-    }
-    if (state.edits) {
-      document.querySelectorAll('[contenteditable]').forEach((e, i) => {
-        if (state.edits[i] !== undefined && state.edits[i]) e.innerHTML = state.edits[i];
-      });
-    }
-  } catch(e) {}
+/* SOLICITACOES */
+function toggleSol(e,card){
+if(e.target.tagName==='SELECT'||e.target.tagName==='OPTION'||e.target.isContentEditable||e.target.tagName==='A'||e.target.tagName==='BUTTON') return;
+card.classList.toggle('open');
 }
-
-// ── Auto-save on content editable blur ──
-document.addEventListener('blur', function(e) {
-  if (e.target.hasAttribute && e.target.hasAttribute('contenteditable')) saveState();
-}, true);
-
-// ── Toggle data cards ──
-function toggleCard(card) {
-  if (card.classList.contains('open')) {
-    card.classList.remove('open');
-  } else {
-    card.classList.add('open');
-  }
+function openSolLink(a){a.target='_blank'}
+function rmSolLink(b){b.parentElement.remove();saveSolState();}
+function addSolLink(btn){
+var url=prompt('Cole a URL:');
+if(!url) return;
+var container=btn.previousElementSibling;
+var row=document.createElement('div');
+row.className='sol-link-row';
+row.innerHTML='<a href="'+url+'" target="_blank" onclick="openSolLink(this)">'+url+'</a><button class="rm-link" onclick="rmSolLink(this);event.stopPropagation()">✕</button>';
+container.appendChild(row);
+saveSolState();
 }
-
-// ── Filter data cards ──
-function filterDados(tag) {
-  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-  event.target.classList.add('active');
-  document.querySelectorAll('.data-card').forEach(card => {
-    if (tag === 'all') {
-      card.style.display = '';
-    } else {
-      const tags = (card.dataset.tags || '').split(',');
-      card.style.display = tags.includes(tag) ? '' : 'none';
-    }
-  });
-  // Show/hide category headers based on visible cards
-  document.querySelectorAll('.dc-category').forEach(cat => {
-    let next = cat.nextElementSibling;
-    let hasVisible = false;
-    while (next && !next.classList.contains('dc-category') && !next.classList.contains('section-bar')) {
-      if (next.classList.contains('data-card') && next.style.display !== 'none') hasVisible = true;
-      next = next.nextElementSibling;
-    }
-    cat.style.display = (tag === 'all' || hasVisible) ? '' : 'none';
-  });
+function addSolCard(){
+var name=prompt('Nome da solicitação:');
+if(!name) return;
+var card=document.createElement('div');
+card.className='sol-card open';
+card.setAttribute('onclick','toggleSol(event,this)');
+card.innerHTML='<div class="sol-header"><h4>'+name+'</h4><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Pendente</option><option>Enviado</option><option>Recebido</option><option>Indisponível</option></select><span class="arrow">▼</span></div><div class="sol-body"><div class="sol-field"><div class="sol-field-label">Órgão / Contato</div><div contenteditable="true" onblur="saveSolState()">—</div></div><div class="sol-field"><div class="sol-field-label">Dados Solicitados</div><div contenteditable="true" onblur="saveSolState()">—</div></div><div class="sol-field"><div class="sol-field-label">Observações</div><div contenteditable="true" onblur="saveSolState()">—</div></div><div class="sol-field"><div class="sol-field-label">Links</div><div class="sol-links"></div><button class="add-link-btn" onclick="addSolLink(this);event.stopPropagation()">+ Adicionar link</button></div></div>';
+document.getElementById('sol-container').appendChild(card);
+saveSolState();
 }
-
-// ── Toggle solicitation cards ──
-function toggleSol(event, card) {
-  if (event.target.tagName === 'INPUT' || event.target.tagName === 'BUTTON' || event.target.tagName === 'A' || event.target.hasAttribute('contenteditable')) return;
-  card.classList.toggle('open');
+/* PERSISTENCE */
+function saveState(){
+try{
+var d={selects:[],edits:[]};
+document.querySelectorAll('#etapas .status-sel, #dados .status-sel').forEach(function(s){d.selects.push(s.selectedIndex)});
+document.querySelectorAll('#dados [contenteditable]').forEach(function(e){d.edits.push(e.innerHTML)});
+localStorage.setItem('mestrado-dash',JSON.stringify(d));
+}catch(e){}
 }
-
-// ── Solicitation link management ──
-function addSolLink(btn) {
-  event.stopPropagation();
-  const row = document.createElement('div');
-  row.className = 'sol-link-row';
-  row.innerHTML = '<input type="text" placeholder="Nome do link" onchange="saveSolState()"><input type="url" placeholder="https://..." onchange="saveSolState()"><a class="sol-link-open" onclick="openSolLink(this)" title="Abrir">↗</a><button class="sol-link-del" onclick="removeSolLink(this)" title="Remover">×</button>';
-  btn.parentElement.insertBefore(row, btn);
-  saveSolState();
+function loadState(){
+try{
+var raw=localStorage.getItem('mestrado-dash');
+if(!raw) return;
+var d=JSON.parse(raw);
+var sels=document.querySelectorAll('#etapas .status-sel, #dados .status-sel');
+d.selects.forEach(function(v,i){if(sels[i]){sels[i].selectedIndex=v;updSel(sels[i])}});
+var edits=document.querySelectorAll('#dados [contenteditable]');
+d.edits.forEach(function(v,i){if(edits[i]) edits[i].innerHTML=v});
+}catch(e){}
 }
-
-function removeSolLink(btn) {
-  event.stopPropagation();
-  btn.closest('.sol-link-row').remove();
-  saveSolState();
+function saveSolState(){
+try{
+var cards=[];
+document.querySelectorAll('#sol-container .sol-card').forEach(function(c){
+var obj={title:c.querySelector('h4').textContent,status:c.querySelector('.status-sel').selectedIndex,fields:[],links:[]};
+c.querySelectorAll('[contenteditable]').forEach(function(e){obj.fields.push(e.innerHTML)});
+c.querySelectorAll('.sol-link-row a').forEach(function(a){obj.links.push(a.href)});
+cards.push(obj);
+});
+localStorage.setItem('mestrado-sol',JSON.stringify(cards));
+}catch(e){}
 }
-
-function openSolLink(a) {
-  event.stopPropagation();
-  const url = a.closest('.sol-link-row').querySelector('input[type="url"]').value;
-  if (url) window.open(url, '_blank');
+function loadSolState(){
+try{
+var raw=localStorage.getItem('mestrado-sol');
+if(!raw) return;
+var cards=JSON.parse(raw);
+var container=document.getElementById('sol-container');
+container.innerHTML='';
+cards.forEach(function(obj){
+var card=document.createElement('div');
+card.className='sol-card';
+card.setAttribute('onclick','toggleSol(event,this)');
+var opts=['Pendente','Enviado','Recebido','Indisponível'];
+var optHtml=opts.map(function(o,i){return '<option'+(i===obj.status?' selected':'')+'>'+o+'</option>'}).join('');
+var linksHtml='';
+(obj.links||[]).forEach(function(url){linksHtml+='<div class="sol-link-row"><a href="'+url+'" target="_blank" onclick="openSolLink(this)">'+url+'</a><button class="rm-link" onclick="rmSolLink(this);event.stopPropagation()">✕</button></div>'});
+var f=obj.fields||['—','—','—'];
+card.innerHTML='<div class="sol-header"><h4>'+obj.title+'</h4><select class="status-sel" onchange="updSel(this);event.stopPropagation()">'+optHtml+'</select><span class="arrow">▼</span></div><div class="sol-body"><div class="sol-field"><div class="sol-field-label">Órgão / Contato</div><div contenteditable="true" onblur="saveSolState()">'+(f[0]||'—')+'</div></div><div class="sol-field"><div class="sol-field-label">Dados Solicitados</div><div contenteditable="true" onblur="saveSolState()">'+(f[1]||'—')+'</div></div><div class="sol-field"><div class="sol-field-label">Observações</div><div contenteditable="true" onblur="saveSolState()">'+(f[2]||'—')+'</div></div><div class="sol-field"><div class="sol-field-label">Links</div><div class="sol-links">'+linksHtml+'</div><button class="add-link-btn" onclick="addSolLink(this);event.stopPropagation()">+ Adicionar link</button></div></div>';
+container.appendChild(card);
+var sel=card.querySelector('.status-sel');
+updSel(sel);
+});
+}catch(e){}
 }
-
-// ── Add new solicitation card ──
-function addSolCard() {
-  const container = document.getElementById('page-solicitacoes');
-  const addCard = container.querySelector('.sol-add-card');
-  const id = 'sol-' + Date.now();
-  const card = document.createElement('div');
-  card.className = 'sol-card open';
-  card.setAttribute('onclick', 'toggleSol(event, this)');
-  card.innerHTML = '<div class="sol-header"><div class="sol-icon" style="background:var(--cream-dark);color:var(--text-mid);">📝</div><div class="sol-info"><h3 contenteditable="true" data-placeholder="Nome da solicitação..."></h3><div class="sol-meta" contenteditable="true" data-placeholder="Órgão · Via · Data..."></div></div><span class="badge badge-nao-enviada">Não enviada</span><div class="sol-chevron">▶</div></div><div class="sol-body"><div class="sol-section"><h4>📋 O que foi solicitado</h4><div class="sol-content" contenteditable="true" data-placeholder="Descreva o que foi pedido..."></div></div><div class="sol-section"><h4>📥 O que foi recebido</h4><div class="sol-content" contenteditable="true" data-placeholder="O que chegou até agora..."></div></div><div class="sol-section"><h4>💡 Insights extraídos</h4><div class="sol-content" contenteditable="true" data-placeholder="Principais descobertas..."></div></div><div class="sol-section"><h4>🔬 Como usar na pesquisa</h4><div class="sol-content" contenteditable="true" data-placeholder="Conexão com a pesquisa..."></div></div><div class="sol-section"><h4>🔗 Links e arquivos</h4><div class="sol-links" data-sol="' + id + '"><div class="sol-link-row"><input type="text" placeholder="Nome do link" onchange="saveSolState()"><input type="url" placeholder="https://..." onchange="saveSolState()"><a class="sol-link-open" onclick="openSolLink(this)" title="Abrir">↗</a><button class="sol-link-del" onclick="removeSolLink(this)" title="Remover">×</button></div><button class="sol-add-link" onclick="addSolLink(this)">+ Adicionar link</button></div></div></div>';
-  container.insertBefore(card, addCard);
-  saveSolState();
-}
-
-// ── Solicitation state persistence ──
-function saveSolState() {
-  try {
-    const cards = document.querySelectorAll('#page-solicitacoes .sol-card');
-    const state = [];
-    cards.forEach(card => {
-      const links = [];
-      card.querySelectorAll('.sol-link-row').forEach(row => {
-        const inputs = row.querySelectorAll('input');
-        if (inputs.length >= 2) links.push({ name: inputs[0].value, url: inputs[1].value });
-      });
-      const edits = [];
-      card.querySelectorAll('[contenteditable]').forEach(e => edits.push(e.innerHTML));
-      state.push({ open: card.classList.contains('open'), links, edits });
-    });
-    localStorage.setItem('mestrado-sol', JSON.stringify(state));
-  } catch(e) {}
-}
-
-function loadSolState() {
-  try {
-    const raw = localStorage.getItem('mestrado-sol');
-    if (!raw) return;
-    const state = JSON.parse(raw);
-    const cards = document.querySelectorAll('#page-solicitacoes .sol-card');
-    state.forEach((s, i) => {
-      if (!cards[i]) return;
-      if (s.open) cards[i].classList.add('open'); else cards[i].classList.remove('open');
-      if (s.edits) {
-        cards[i].querySelectorAll('[contenteditable]').forEach((e, j) => {
-          if (s.edits[j] !== undefined && s.edits[j]) e.innerHTML = s.edits[j];
-        });
-      }
-      if (s.links) {
-        const linksContainer = cards[i].querySelector('.sol-links');
-        if (linksContainer) {
-          const addBtn = linksContainer.querySelector('.sol-add-link');
-          linksContainer.querySelectorAll('.sol-link-row').forEach(r => r.remove());
-          s.links.forEach(l => {
-            const row = document.createElement('div');
-            row.className = 'sol-link-row';
-            row.innerHTML = '<input type="text" placeholder="Nome do link" value="' + (l.name||'').replace(/"/g,'&quot;') + '" onchange="saveSolState()"><input type="url" placeholder="https://..." value="' + (l.url||'').replace(/"/g,'&quot;') + '" onchange="saveSolState()"><a class="sol-link-open" onclick="openSolLink(this)" title="Abrir">↗</a><button class="sol-link-del" onclick="removeSolLink(this)" title="Remover">×</button>';
-            linksContainer.insertBefore(row, addBtn);
-          });
-        }
-      }
-    });
-  } catch(e) {}
-}
-
-// Auto-save solicitation edits
-document.addEventListener('blur', function(e) {
-  if (e.target.closest && e.target.closest('#page-solicitacoes') && e.target.hasAttribute('contenteditable')) saveSolState();
-}, true);
-
-// ── Init ──
+/* INIT */
 loadState();
 loadSolState();
 </script>
