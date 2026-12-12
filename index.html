@@ -19,6 +19,15 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6}
+
+/* EDITABLE STYLES */
+[contenteditable]{outline:none;border-radius:4px;transition:background .2s, box-shadow .2s;cursor:text}
+[contenteditable]:hover{background:rgba(61,107,79,.04)}
+[contenteditable]:focus{background:rgba(61,107,79,.06);box-shadow:0 0 0 2px rgba(61,107,79,.15)}
+.edit-hint{position:relative}
+.edit-hint::after{content:'✎';position:absolute;top:4px;right:6px;font-size:.7rem;color:var(--text-light);opacity:0;transition:opacity .2s;pointer-events:none}
+.edit-hint:hover::after{opacity:.6}
+
 /* TOPBAR */
 .topbar{position:sticky;top:0;z-index:100;background:rgba(250,248,243,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--card-border);padding:0 24px;display:flex;align-items:center;gap:16px;height:56px}
 .logo{font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:var(--green);white-space:nowrap}
@@ -26,32 +35,42 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 .nav-btn{font-family:var(--font-body);font-size:.82rem;font-weight:500;padding:6px 14px;border:none;border-radius:20px;background:transparent;color:var(--text-mid);cursor:pointer;white-space:nowrap;transition:all .2s}
 .nav-btn:hover{background:var(--green-pale);color:var(--green)}
 .nav-btn.active{background:var(--green);color:#fff}
+
 /* PAGES */
 .page{display:none;max-width:960px;margin:0 auto;padding:24px 16px 60px}
 .page.active{display:block}
+
 /* HERO */
 .hero{position:relative;border-radius:var(--radius);overflow:hidden;margin-bottom:32px;min-height:220px;display:flex;align-items:flex-end;padding:32px}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.35;mix-blend-mode:luminosity}
 .hero-content{position:relative;z-index:1}
 .hero h1{font-family:var(--font-display);font-size:2rem;color:var(--green);line-height:1.2;margin-bottom:8px}
 .hero p{font-size:1rem;color:var(--text-mid);max-width:560px}
+
 /* ART STRIP */
 .art-strip{display:flex;gap:16px;margin-bottom:32px;border-radius:var(--radius);overflow:hidden}
 .art-strip img{flex:1;min-width:0;height:160px;object-fit:cover;border-radius:var(--radius)}
+
 /* SECTION TITLE */
 .section-title{font-family:var(--font-display);font-size:1.3rem;font-weight:600;color:var(--text);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--green-pale)}
+
 /* STAT CARDS */
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:32px}
-.stat-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:20px;text-align:center;box-shadow:var(--shadow)}
-.stat-card .num{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--green)}
-.stat-card .label{font-size:.85rem;color:var(--text-mid);margin-top:4px}
+.stat-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:20px;text-align:center;box-shadow:var(--shadow);position:relative}
+.stat-card .num{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--green);padding:2px 4px}
+.stat-card .label{font-size:.85rem;color:var(--text-mid);margin-top:4px;padding:2px 4px}
+
 /* OBJECTIVES */
-.obj-list{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
-.obj-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow)}
+.obj-list{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.obj-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow);position:relative}
 .obj-card .tag{display:inline-block;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:2px 8px;border-radius:10px;margin-bottom:6px}
 .obj-card .tag.geral{background:var(--green-pale);color:var(--green)}
 .obj-card .tag.esp{background:var(--gold-pale);color:var(--gold)}
-.obj-card p{font-size:.95rem;color:var(--text)}
+.obj-card p{font-size:.95rem;color:var(--text);padding:2px 4px}
+.obj-card .remove-btn{position:absolute;top:8px;right:10px;background:none;border:none;color:var(--text-light);cursor:pointer;font-size:.8rem;opacity:0;transition:opacity .2s}
+.obj-card:hover .remove-btn{opacity:.6}
+.obj-card .remove-btn:hover{opacity:1;color:var(--terra)}
+
 /* TIMELINE */
 .timeline{position:relative;margin-bottom:32px;padding-left:28px}
 .timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--card-border)}
@@ -60,20 +79,29 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 .tl-item.done .tl-dot{background:var(--green)}
 .tl-item.doing .tl-dot{background:var(--gold);border-color:var(--gold)}
 .tl-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow)}
-.tl-card h4{font-size:.95rem;font-weight:600;margin-bottom:4px}
-.tl-card .tl-desc{font-size:.85rem;color:var(--text-mid)}
+.tl-card h4{font-size:.95rem;font-weight:600;margin-bottom:4px;padding:2px 4px}
+.tl-card .tl-desc{font-size:.85rem;color:var(--text-mid);padding:2px 4px}
 .tl-card .tl-meta{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
-.tl-card .tl-date{font-size:.78rem;color:var(--text-light)}
+.tl-card .tl-date{font-size:.78rem;color:var(--text-light);padding:2px 4px}
+
 /* STATUS SELECT */
 .status-sel{font-family:var(--font-body);font-size:.75rem;padding:3px 10px;border-radius:12px;border:1px solid var(--card-border);cursor:pointer;font-weight:500}
 .status-sel.nao-iniciado{background:#f5f5f5;color:#888}
 .status-sel.em-andamento{background:var(--gold-pale);color:var(--gold)}
 .status-sel.concluido{background:var(--green-pale);color:var(--green)}
+
 /* KANBAN */
 .kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:32px}
 .kb-col{background:var(--bg2);border-radius:var(--radius);padding:14px}
 .kb-col h3{font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;color:var(--text-mid)}
-.kb-card{background:var(--card);border:1px solid var(--card-border);border-radius:8px;padding:12px;margin-bottom:8px;font-size:.88rem;box-shadow:var(--shadow)}
+.kb-card{background:var(--card);border:1px solid var(--card-border);border-radius:8px;padding:12px;margin-bottom:8px;font-size:.88rem;box-shadow:var(--shadow);position:relative;display:flex;align-items:flex-start;gap:6px}
+.kb-card .kb-text{flex:1;padding:2px 4px}
+.kb-card .kb-rm{background:none;border:none;color:var(--text-light);cursor:pointer;font-size:.7rem;opacity:0;transition:opacity .2s;padding:2px 4px;flex-shrink:0}
+.kb-card:hover .kb-rm{opacity:.6}
+.kb-card .kb-rm:hover{color:var(--terra);opacity:1}
+.add-kb-btn{font-family:var(--font-body);font-size:.82rem;padding:8px;border-radius:8px;border:1px dashed var(--card-border);background:transparent;color:var(--text-mid);cursor:pointer;transition:all .2s;width:100%;margin-top:4px}
+.add-kb-btn:hover{border-color:var(--green);color:var(--green)}
+
 /* DATA TAB */
 .data-filters{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
 .filter-pill{font-family:var(--font-body);font-size:.78rem;padding:5px 14px;border-radius:16px;border:1px solid var(--card-border);background:var(--card);color:var(--text-mid);cursor:pointer;transition:all .2s}
@@ -86,14 +114,16 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 .data-card.open .dc-header .arrow{transform:rotate(180deg)}
 .data-card .dc-body{display:none;padding:0 16px 14px;font-size:.85rem;color:var(--text-mid)}
 .data-card.open .dc-body{display:block}
-.dc-body .dc-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bg2)}
+.dc-body .dc-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bg2);align-items:flex-start;gap:8px}
 .dc-body .dc-row:last-child{border:none}
-.dc-body .dc-label{font-weight:500;color:var(--text)}
+.dc-body .dc-label{font-weight:500;color:var(--text);flex-shrink:0}
+.dc-body .dc-value{padding:2px 4px;flex:1;text-align:right}
 .dc-tag{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:10px;margin:2px;font-weight:500}
 .dc-tag.quanti{background:var(--green-pale);color:var(--green)}
 .dc-tag.quali{background:var(--terra-pale);color:var(--terra)}
 .dc-tag.geo{background:var(--gold-pale);color:var(--gold)}
 .dc-tag.sec{background:var(--brown-pale);color:var(--brown)}
+
 /* SOLICITACOES */
 .sol-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
 .sol-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
@@ -106,19 +136,26 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 .sol-body .sol-field{margin-bottom:10px}
 .sol-body .sol-field-label{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text-light);margin-bottom:4px}
 .sol-body [contenteditable]{font-family:var(--font-body);font-size:.88rem;padding:8px 10px;border:1px solid var(--card-border);border-radius:8px;min-height:32px;outline:none;transition:border .2s;display:block;width:100%}
-.sol-body [contenteditable]:focus{border-color:var(--green)}
+.sol-body [contenteditable]:hover{background:transparent;box-shadow:none}
+.sol-body [contenteditable]:focus{border-color:var(--green);background:transparent;box-shadow:none}
 .sol-links{display:flex;flex-direction:column;gap:4px}
 .sol-link-row{display:flex;align-items:center;gap:6px}
 .sol-link-row a{font-size:.85rem;color:var(--green);word-break:break-all;text-decoration:none}
 .sol-link-row a:hover{text-decoration:underline}
 .sol-link-row .rm-link{font-size:.7rem;color:var(--terra);cursor:pointer;border:none;background:none}
-.add-link-btn,.add-sol-btn{font-family:var(--font-body);font-size:.82rem;padding:6px 14px;border-radius:8px;border:1px dashed var(--card-border);background:transparent;color:var(--text-mid);cursor:pointer;transition:all .2s}
-.add-link-btn:hover,.add-sol-btn:hover{border-color:var(--green);color:var(--green)}
+.add-link-btn,.add-sol-btn,.add-obj-btn{font-family:var(--font-body);font-size:.82rem;padding:6px 14px;border-radius:8px;border:1px dashed var(--card-border);background:transparent;color:var(--text-mid);cursor:pointer;transition:all .2s}
+.add-link-btn:hover,.add-sol-btn:hover,.add-obj-btn:hover{border-color:var(--green);color:var(--green)}
+
 /* METODO CARDS */
 .method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:32px}
 .method-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-.method-card h4{font-size:.95rem;font-weight:600;margin-bottom:8px;color:var(--green)}
-.method-card p{font-size:.88rem;color:var(--text-mid)}
+.method-card h4{font-size:.95rem;font-weight:600;margin-bottom:8px;color:var(--green);padding:2px 4px}
+.method-card p{font-size:.88rem;color:var(--text-mid);padding:2px 4px}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--green);color:#fff;padding:10px 18px;border-radius:8px;font-size:.85rem;opacity:0;transform:translateY(10px);transition:all .3s;pointer-events:none;z-index:200}
+.toast.show{opacity:1;transform:translateY(0)}
+
 /* RESPONSIVE */
 @media(max-width:600px){
 .hero h1{font-size:1.4rem}
@@ -130,6 +167,7 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 </style>
 </head>
 <body>
+
 <!-- TOPBAR -->
 <nav class="topbar">
 <div class="logo">🌿 Mestrado</div>
@@ -143,13 +181,16 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 </div>
 </nav>
 
+<!-- TOAST -->
+<div class="toast" id="toast">Salvo ✓</div>
+
 <!-- INICIO -->
 <section id="inicio" class="page active">
 <div class="hero">
-<div class="hero-bg" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAGMAZADASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAAAQACAwQFBgf/xAA/EAABBAECBAQDBQUDAgYDAAABAAIDEQQSIQUxQVETImFxBjKBFCNCkaHBM1JisdEkcuGT8AcWQ1OS8RU0gv/EABoBAQADAQEBAAAAAAAAAAAAAAABAgMEBQb/xAAlEQEBAAICAgIDAQEBAQEAAAAAAAECEQMhEjEiMkFRBGEjgf/aAAwDAQACEQMRAD8A6ciIgIiICIiAiIgIiICKu43xOygqPZ6SNs8rT+Zd1mt6dSoz/reoDyHUEdh/+Q/ZU88fQuqKr4fxnS1E/Z1cDqYHZ+bM2/XTRWdj2yMD2ODmkXBBuCrSy+h9REUgiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAoviPFP8Jwp07ReV7hHELX7x5+mpUoqJxtV+0YrDQh35dOzO/8AuPL4fyq53U2KxlkkxB08ryQBYAnnzK+uFyb+K9xtGY72380Dy0m4C5dkeomA2tb1Vm4UxV1PWDD5LuhmPc/od9iq4y1rjQLPSymCrinG8bw6/kVXHKzLa99OpIvjXBzQ4G4IuF9XcoIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIteurIKClfUVDsrG/EnwHVBlnkbDA+RzmtaxpJLtgq5TcX0gYG1Mc2fm5rBb4XutDHscNfQQwxdwPaHygHn+305qsyG5Nt/JYZ8t38UrfinGcEUNqCN7nEavkbYN9Of8KqvkfUTSVExL5ZO88nmVr57tu0g8tl6ic8Bxuua+AuXkussonpPG9rA6R3IKtkuZJL5BTjRcB+JMyIpZcAGI+dh1KDhUvjZ0ridmGtJ5jb/wC1fPubX45JuulCKQRXUwNSSSCkBBFIqAxBOpBA1NKcmlAFBly+DjPeOfIe6hyuLYWLIY5ZbkHNrRaysjPOZM0gFsbeTf3KCR20YHqhH8g9wi75AjGLH5FShLEDuoZG6ssf7mhWY9mqMMBymHu8Kb6Gt1SRQVEkkkkgSSSSBJJBFAAiEkggKSSQQLqikEUCRSRCBBEJIjmgKIQRCAohBEICiEgkEBCcEAiEgIRQCeFKCCISCcAgICICgyMhuO0bW48gqY4lLf8ACYRdbEoNRU+KTiHCfv5n+UfVYPFuO50EscWO6MSPcKZpuwhJPNkFrp5C7bYHokTZZDYwNaizsKSSQSReYDmz/CkicdYDh9VcBuQj0S5Y5Qm8azfs8kz2TFr3yMFbjS4jt2KtQaMtsMbQ5oc9ziwfgI2F/wDfNXo2E2W/OBssXhL8iXO8V48Jpc7Uwd73vsuTKd7rpxy3j064BJIckV1uY1JFBSGkIVsnppUBiFJxCCBqBTkCgagU5BBDLNHF/EeB6dVCM2J3yh5HeqVLKd4j3vv8VD2Uce7PfZTIhqDJYRek1+amBBFjcFZsJ8pQjynQ5fhlw8MuAII5X2UWDTSRQUJJBFJAkkkkCSRSQBFJIIEkikECSCISHNAaRpJEIFSKCcECCISpEICEUAnBAgngJoTgpQcEQgEQgzc0apye2yrRjzFtbKaeTVkyj+V1foomPAla083Db6JuTsYfGmuZxrGla0O0ssAmt7P+VZZIx7AQaLfmB5gqTjcfiBrqBDWm1TxYGwYzXOdrc9tucfbkqeWrW2pcYuFtFp61+anY0mSxyITGtaYue/zWVMwlrNTuguwuXkusdonpPG9rA6R3IKtkuZJL5BTjRcB+JMyIpZcAGI+dh1KDhUvjZ0ridmGtJ5jb/wC1fPubX45JuulCKQRXUwNSSSCkBBFIqAxBOpBA1NKcmlAFBly+DjPeOfIe6hyuLYWLIY5ZbkHNrRaysjPOZM0gFsbeTf3KCR20YHqhH8g9wi75AjGLH5FShLEDuoZG6ssf7mhWY9mqMMBymHu8Kb6Gt1SRQVEkkkkgSSSSBJJBFAAiEkggKSSQQLqikEUCRSRCBBEJIjmgKIQRCAohBEICiEgkEBCcEAiEgIRQCeFKCCISCcAgICICgyMhuO0bW48gqY4lLf8ACYRdbEoNRU+KTiHCfv5n+UfVYPFuO50EscWO6MSPcKZpuwhJPNkFrp5C7bYHokTZZDYwNaizsKSSQSReYDmz/CkicdYDh9VcBuQj0S5Y5Qm8azfs8kz2TFr3yMFbjS4jt2KtQaMtsMbQ5oc9ziwfgI2F/wDfNXo2E2W/OBssXhL8iXO8V48Jpc7Uwd73vsuTKd7rpxy3j064BJIckV1uY1JFBSGkIVsnppUBiFJxCCBqBTkCgagU5BBDLNHF/EeB6dVCM2J3yh5HeqVLKd4j3vv8VD2Uce7PfZTIhqDJYRek1+amBBFjcFZsJ8pQjynQ5fhlw8MuAII5X2UWDTSRQUJJBFJAkkkkCSRSQBFJIIEkikECSCISHNAaRpJEIFSKCcECCISpEICEUAnBAgngJoTgpQcEQgEQgzc0apye2yrRjzFtbKaeTVkyj+V1foomPAla083Db6JuTsYfGmuZxrGla0O0ssAmt7P+VZZIx7AQaLfmB5gqTjcfiBrqBDWm1TxYGwYzXOdrc9tucfbkqeWrW2pcYuFtFp61+anY0mSxyITGtaYue/zWVMwlrNTuguwuXkusdonpPG9rA6R3IKtkuZJL5BTjRcB+JMyIpZcAGI+dh1KDhUvjZ0ridmGtJ5jb/wC1fPubX45JuulCKQRXUwNSSSCkBBFIqAxBOpBA1NKcmlAFBly+DjPeOfIe6hyuLYWLIY5ZbkHNrRaysjPOZM0gFsbeTf3KCR20YHqhH8g9wi75AjGLH5FShLEDuoZG6ssf7mhWY9mqMMBymHu8Kb6Gt1SRQVEkkkkgSSSSBJJBFAAiEkggKSSQQLqikEUCRSRCBBEJIjmgKIQRCAohBEICiEgkEBCcEAiEgIRQCeFKCCISCcAgICICgyMhuO0bW48gqY4lLf8ACYRdbEoNRQ==')"></div>
+<div class="hero-bg" style="background-image:url('landscape.jpg')"></div>
 <div class="hero-content">
-<h1>Diversificação de Canais de Comercialização e Consolidação de SAFs</h1>
-<p>Assentamentos federais de São Paulo · PPGI-EA · ESALQ/CENA/USP</p>
+<h1 contenteditable="true" onblur="saveAll()">Diversificação de Canais de Comercialização e Consolidação de SAFs</h1>
+<p contenteditable="true" onblur="saveAll()">Assentamentos federais de São Paulo · PPGI-EA · ESALQ/CENA/USP</p>
 </div>
 </div>
 <div class="art-strip">
@@ -157,52 +198,56 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 <img src="trees.jpg" alt="Árvores referência">
 </div>
 <h2 class="section-title">Visão Geral</h2>
-<div class="stats-grid">
-<div class="stat-card"><div class="num">6</div><div class="label">Assentamentos</div></div>
-<div class="stat-card"><div class="num">~120</div><div class="label">Famílias estimadas</div></div>
-<div class="stat-card"><div class="num">4+</div><div class="label">Canais de escoamento</div></div>
-<div class="stat-card"><div class="num">5</div><div class="label">Fases da pesquisa</div></div>
+<div class="stats-grid" id="stats-grid">
+<div class="stat-card edit-hint"><div class="num" contenteditable="true" onblur="saveAll()">6</div><div class="label" contenteditable="true" onblur="saveAll()">Assentamentos</div></div>
+<div class="stat-card edit-hint"><div class="num" contenteditable="true" onblur="saveAll()">~120</div><div class="label" contenteditable="true" onblur="saveAll()">Famílias estimadas</div></div>
+<div class="stat-card edit-hint"><div class="num" contenteditable="true" onblur="saveAll()">4+</div><div class="label" contenteditable="true" onblur="saveAll()">Canais de escoamento</div></div>
+<div class="stat-card edit-hint"><div class="num" contenteditable="true" onblur="saveAll()">5</div><div class="label" contenteditable="true" onblur="saveAll()">Fases da pesquisa</div></div>
 </div>
 </section>
 
 <!-- OBJETIVOS -->
 <section id="objetivos" class="page">
 <h2 class="section-title">Objetivos da Pesquisa</h2>
-<div class="obj-list">
-<div class="obj-card"><span class="tag geral">Objetivo Geral</span><p>Analisar a relação entre a diversificação dos canais de comercialização e a consolidação/autonomia dos Sistemas Agroflorestais (SAFs) em assentamentos federais de reforma agrária no estado de São Paulo, no contexto pós-PDRS/Microbacias II.</p></div>
-<div class="obj-card"><span class="tag esp">Específico 1</span><p>Mapear e caracterizar os canais de comercialização utilizados pelos assentados que implantaram SAFs via PDRS.</p></div>
-<div class="obj-card"><span class="tag esp">Específico 2</span><p>Classificar os lotes segundo o grau de diversificação de canais (exclusivo, diversificado, circuitos curtos, compras públicas).</p></div>
-<div class="obj-card"><span class="tag esp">Específico 3</span><p>Avaliar indicadores de consolidação dos SAFs (diversidade produtiva, renda, autonomia de insumos, continuidade após retirada do suporte público).</p></div>
-<div class="obj-card"><span class="tag esp">Específico 4</span><p>Correlacionar o grau de diversificação de canais com os indicadores de consolidação dos SAFs.</p></div>
-<div class="obj-card"><span class="tag esp">Específico 5</span><p>Identificar estratégias autônomas de comercialização desenvolvidas pelas famílias após o fim do apoio institucional.</p></div>
+<div class="obj-list" id="obj-list">
+<div class="obj-card"><span class="tag geral">Objetivo Geral</span><button class="remove-btn" onclick="removeObj(this)" title="Remover">✕</button><p contenteditable="true" onblur="saveAll()">Analisar a relação entre a diversificação dos canais de comercialização e a consolidação/autonomia dos Sistemas Agroflorestais (SAFs) em assentamentos federais de reforma agrária no estado de São Paulo, no contexto pós-PDRS/Microbacias II.</p></div>
+<div class="obj-card"><span class="tag esp">Específico 1</span><button class="remove-btn" onclick="removeObj(this)" title="Remover">✕</button><p contenteditable="true" onblur="saveAll()">Mapear e caracterizar os canais de comercialização utilizados pelos assentados que implantaram SAFs via PDRS.</p></div>
+<div class="obj-card"><span class="tag esp">Específico 2</span><button class="remove-btn" onclick="removeObj(this)" title="Remover">✕</button><p contenteditable="true" onblur="saveAll()">Classificar os lotes segundo o grau de diversificação de canais (exclusivo, diversificado, circuitos curtos, compras públicas).</p></div>
+<div class="obj-card"><span class="tag esp">Específico 3</span><button class="remove-btn" onclick="removeObj(this)" title="Remover">✕</button><p contenteditable="true" onblur="saveAll()">Avaliar indicadores de consolidação dos SAFs (diversidade produtiva, renda, autonomia de insumos, continuidade após retirada do suporte público).</p></div>
+<div class="obj-card"><span class="tag esp">Específico 4</span><button class="remove-btn" onclick="removeObj(this)" title="Remover">✕</button><p contenteditable="true" onblur="saveAll()">Correlacionar o grau de diversificação de canais com os indicadores de consolidação dos SAFs.</p></div>
+<div class="obj-card"><span class="tag esp">Específico 5</span><button class="remove-btn" onclick="removeObj(this)" title="Remover">✕</button><p contenteditable="true" onblur="saveAll()">Identificar estratégias autônomas de comercialização desenvolvidas pelas famílias após o fim do apoio institucional.</p></div>
 </div>
+<button class="add-obj-btn" onclick="addObj()">+ Novo Objetivo Específico</button>
 </section>
 
 <!-- ETAPAS -->
 <section id="etapas" class="page">
 <h2 class="section-title">Etapas da Pesquisa</h2>
-<div class="timeline">
-<div class="tl-item done"><div class="tl-dot"></div><div class="tl-card"><h4>Fase 1 — Revisão Bibliográfica</h4><p class="tl-desc">Levantamento da literatura sobre SAFs, comercialização, agricultura familiar e políticas públicas (PDRS/Microbacias II).</p><div class="tl-meta"><span class="tl-date">Mar–Jun 2025</span><select class="status-sel concluido" onchange="updSel(this)"><option>Não iniciado</option><option>Em andamento</option><option selected>Concluído</option></select></div></div></div>
-<div class="tl-item doing"><div class="tl-dot"></div><div class="tl-card"><h4>Fase 2 — Desenho Metodológico</h4><p class="tl-desc">Definição do desenho convergente quali-quanti, construção dos instrumentos (formulário + roteiro de entrevista), pré-teste.</p><div class="tl-meta"><span class="tl-date">Jul–Set 2025</span><select class="status-sel em-andamento" onchange="updSel(this)"><option>Não iniciado</option><option selected>Em andamento</option><option>Concluído</option></select></div></div></div>
-<div class="tl-item"><div class="tl-dot"></div><div class="tl-card"><h4>Fase 3 — Coleta de Dados em Campo</h4><p class="tl-desc">Aplicação de formulários estruturados e entrevistas semiestruturadas nos assentamentos selecionados.</p><div class="tl-meta"><span class="tl-date">Out–Dez 2025</span><select class="status-sel nao-iniciado" onchange="updSel(this)"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div></div></div>
-<div class="tl-item"><div class="tl-dot"></div><div class="tl-card"><h4>Fase 4 — Análise e Triangulação</h4><p class="tl-desc">Estatística descritiva (quanti), análise de conteúdo Bardin (quali), triangulação dos dados.</p><div class="tl-meta"><span class="tl-date">Jan–Mar 2026</span><select class="status-sel nao-iniciado" onchange="updSel(this)"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div></div></div>
-<div class="tl-item"><div class="tl-dot"></div><div class="tl-card"><h4>Fase 5 — Redação e Defesa</h4><p class="tl-desc">Redação da dissertação, qualificação e defesa final.</p><div class="tl-meta"><span class="tl-date">Abr–Jul 2026</span><select class="status-sel nao-iniciado" onchange="updSel(this)"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div></div></div>
+<div class="timeline" id="timeline">
+<div class="tl-item done"><div class="tl-dot"></div><div class="tl-card"><h4 contenteditable="true" onblur="saveAll()">Fase 1 — Revisão Bibliográfica</h4><p class="tl-desc" contenteditable="true" onblur="saveAll()">Levantamento da literatura sobre SAFs, comercialização, agricultura familiar e políticas públicas (PDRS/Microbacias II).</p><div class="tl-meta"><span class="tl-date" contenteditable="true" onblur="saveAll()">Mar–Jun 2025</span><select class="status-sel concluido" onchange="updSel(this)"><option>Não iniciado</option><option>Em andamento</option><option selected>Concluído</option></select></div></div></div>
+<div class="tl-item doing"><div class="tl-dot"></div><div class="tl-card"><h4 contenteditable="true" onblur="saveAll()">Fase 2 — Desenho Metodológico</h4><p class="tl-desc" contenteditable="true" onblur="saveAll()">Definição do desenho convergente quali-quanti, construção dos instrumentos (formulário + roteiro de entrevista), pré-teste.</p><div class="tl-meta"><span class="tl-date" contenteditable="true" onblur="saveAll()">Jul–Set 2025</span><select class="status-sel em-andamento" onchange="updSel(this)"><option>Não iniciado</option><option selected>Em andamento</option><option>Concluído</option></select></div></div></div>
+<div class="tl-item"><div class="tl-dot"></div><div class="tl-card"><h4 contenteditable="true" onblur="saveAll()">Fase 3 — Coleta de Dados em Campo</h4><p class="tl-desc" contenteditable="true" onblur="saveAll()">Aplicação de formulários estruturados e entrevistas semiestruturadas nos assentamentos selecionados.</p><div class="tl-meta"><span class="tl-date" contenteditable="true" onblur="saveAll()">Out–Dez 2025</span><select class="status-sel nao-iniciado" onchange="updSel(this)"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div></div></div>
+<div class="tl-item"><div class="tl-dot"></div><div class="tl-card"><h4 contenteditable="true" onblur="saveAll()">Fase 4 — Análise e Triangulação</h4><p class="tl-desc" contenteditable="true" onblur="saveAll()">Estatística descritiva (quanti), análise de conteúdo Bardin (quali), triangulação dos dados.</p><div class="tl-meta"><span class="tl-date" contenteditable="true" onblur="saveAll()">Jan–Mar 2026</span><select class="status-sel nao-iniciado" onchange="updSel(this)"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div></div></div>
+<div class="tl-item"><div class="tl-dot"></div><div class="tl-card"><h4 contenteditable="true" onblur="saveAll()">Fase 5 — Redação e Defesa</h4><p class="tl-desc" contenteditable="true" onblur="saveAll()">Redação da dissertação, qualificação e defesa final.</p><div class="tl-meta"><span class="tl-date" contenteditable="true" onblur="saveAll()">Abr–Jul 2026</span><select class="status-sel nao-iniciado" onchange="updSel(this)"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div></div></div>
 </div>
 
 <h2 class="section-title">Quadro de Tarefas</h2>
-<div class="kanban">
-<div class="kb-col"><h3>📋 A Fazer</h3>
-<div class="kb-card">Finalizar roteiro de entrevista semiestruturada</div>
-<div class="kb-card">Submeter projeto ao Comitê de Ética</div>
-<div class="kb-card">Agendar visitas aos assentamentos</div>
+<div class="kanban" id="kanban">
+<div class="kb-col" data-col="todo"><h3>📋 A Fazer</h3>
+<div class="kb-card"><span class="kb-text" contenteditable="true" onblur="saveAll()">Finalizar roteiro de entrevista semiestruturada</span><button class="kb-rm" onclick="removeKb(this)" title="Remover">✕</button></div>
+<div class="kb-card"><span class="kb-text" contenteditable="true" onblur="saveAll()">Submeter projeto ao Comitê de Ética</span><button class="kb-rm" onclick="removeKb(this)" title="Remover">✕</button></div>
+<div class="kb-card"><span class="kb-text" contenteditable="true" onblur="saveAll()">Agendar visitas aos assentamentos</span><button class="kb-rm" onclick="removeKb(this)" title="Remover">✕</button></div>
+<button class="add-kb-btn" onclick="addKb(this)">+ Tarefa</button>
 </div>
-<div class="kb-col"><h3>🔄 Em Andamento</h3>
-<div class="kb-card">Revisão bibliográfica — Canais de comercialização</div>
-<div class="kb-card">Construção do formulário estruturado</div>
+<div class="kb-col" data-col="doing"><h3>🔄 Em Andamento</h3>
+<div class="kb-card"><span class="kb-text" contenteditable="true" onblur="saveAll()">Revisão bibliográfica — Canais de comercialização</span><button class="kb-rm" onclick="removeKb(this)" title="Remover">✕</button></div>
+<div class="kb-card"><span class="kb-text" contenteditable="true" onblur="saveAll()">Construção do formulário estruturado</span><button class="kb-rm" onclick="removeKb(this)" title="Remover">✕</button></div>
+<button class="add-kb-btn" onclick="addKb(this)">+ Tarefa</button>
 </div>
-<div class="kb-col"><h3>✅ Feito</h3>
-<div class="kb-card">Definição do recorte geográfico (assentamentos)</div>
-<div class="kb-card">Mapeamento inicial de dados secundários</div>
+<div class="kb-col" data-col="done"><h3>✅ Feito</h3>
+<div class="kb-card"><span class="kb-text" contenteditable="true" onblur="saveAll()">Definição do recorte geográfico (assentamentos)</span><button class="kb-rm" onclick="removeKb(this)" title="Remover">✕</button></div>
+<div class="kb-card"><span class="kb-text" contenteditable="true" onblur="saveAll()">Mapeamento inicial de dados secundários</span><button class="kb-rm" onclick="removeKb(this)" title="Remover">✕</button></div>
+<button class="add-kb-btn" onclick="addKb(this)">+ Tarefa</button>
 </div>
 </div>
 </section>
@@ -210,13 +255,13 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 <!-- METODOLOGIAS -->
 <section id="metodologias" class="page">
 <h2 class="section-title">Abordagem Metodológica</h2>
-<div class="method-grid">
-<div class="method-card"><h4>Desenho Convergente (Quali-Quanti)</h4><p>Coleta simultânea de dados quantitativos (formulários) e qualitativos (entrevistas), com integração na fase de análise para uma visão abrangente do fenômeno.</p></div>
-<div class="method-card"><h4>Formulários Estruturados</h4><p>Instrumento quantitativo aplicado a todos os lotes selecionados. Coleta informações padronizadas sobre canais de comercialização, produção, renda e indicadores de consolidação dos SAFs.</p></div>
-<div class="method-card"><h4>Entrevistas Semiestruturadas</h4><p>Componente qualitativo com roteiro aberto para captar percepções, estratégias e narrativas das famílias sobre autonomia e comercialização pós-PDRS.</p></div>
-<div class="method-card"><h4>Análise de Conteúdo (Bardin)</h4><p>Técnica utilizada para analisar as entrevistas: pré-análise, exploração do material e tratamento dos resultados com categorização temática.</p></div>
-<div class="method-card"><h4>Estatística Descritiva</h4><p>Tratamento dos dados quantitativos: frequências, médias, correlações e construção de índices de diversificação de canais e consolidação dos SAFs.</p></div>
-<div class="method-card"><h4>Triangulação de Dados</h4><p>Confronto e integração dos achados quantitativos e qualitativos para validação cruzada e construção de uma interpretação robusta.</p></div>
+<div class="method-grid" id="method-grid">
+<div class="method-card"><h4 contenteditable="true" onblur="saveAll()">Desenho Convergente (Quali-Quanti)</h4><p contenteditable="true" onblur="saveAll()">Coleta simultânea de dados quantitativos (formulários) e qualitativos (entrevistas), com integração na fase de análise para uma visão abrangente do fenômeno.</p></div>
+<div class="method-card"><h4 contenteditable="true" onblur="saveAll()">Formulários Estruturados</h4><p contenteditable="true" onblur="saveAll()">Instrumento quantitativo aplicado a todos os lotes selecionados. Coleta informações padronizadas sobre canais de comercialização, produção, renda e indicadores de consolidação dos SAFs.</p></div>
+<div class="method-card"><h4 contenteditable="true" onblur="saveAll()">Entrevistas Semiestruturadas</h4><p contenteditable="true" onblur="saveAll()">Componente qualitativo com roteiro aberto para captar percepções, estratégias e narrativas das famílias sobre autonomia e comercialização pós-PDRS.</p></div>
+<div class="method-card"><h4 contenteditable="true" onblur="saveAll()">Análise de Conteúdo (Bardin)</h4><p contenteditable="true" onblur="saveAll()">Técnica utilizada para analisar as entrevistas: pré-análise, exploração do material e tratamento dos resultados com categorização temática.</p></div>
+<div class="method-card"><h4 contenteditable="true" onblur="saveAll()">Estatística Descritiva</h4><p contenteditable="true" onblur="saveAll()">Tratamento dos dados quantitativos: frequências, médias, correlações e construção de índices de diversificação de canais e consolidação dos SAFs.</p></div>
+<div class="method-card"><h4 contenteditable="true" onblur="saveAll()">Triangulação de Dados</h4><p contenteditable="true" onblur="saveAll()">Confronto e integração dos achados quantitativos e qualitativos para validação cruzada e construção de uma interpretação robusta.</p></div>
 </div>
 </section>
 
@@ -230,27 +275,87 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 <button class="filter-pill" onclick="filterData('geo',this)">Georreferenciado</button>
 <button class="filter-pill" onclick="filterData('sec',this)">Secundário</button>
 </div>
-<div class="data-grid">
+<div class="data-grid" id="data-grid">
 
-<div class="data-card" data-type="quanti" onclick="toggleData(event,this)"><div class="dc-header"><h4>Formulários Estruturados (Lotes)</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>Coleta primária em campo</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag quanti">Quantitativo</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Estatística descritiva, índices de diversificação, correlações</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
+<div class="data-card" data-type="quanti" onclick="toggleData(event,this)"><div class="dc-header"><h4>Formulários Estruturados (Lotes)</h4><span class="arrow">▼</span></div><div class="dc-body">
+<div class="dc-row"><span class="dc-label">Fonte</span><span class="dc-value" contenteditable="true" onblur="saveAll()">Coleta primária em campo</span></div>
+<div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div>
+<div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag quanti">Quantitativo</span></div>
+<div class="dc-row"><span class="dc-label">Análises</span><span class="dc-value" contenteditable="true" onblur="saveAll()">Estatística descritiva, índices de diversificação, correlações</span></div>
+<div class="dc-row"><span class="dc-label">Notas</span><span class="dc-value" contenteditable="true" onblur="saveAll()">—</span></div>
+</div></div>
 
-<div class="data-card" data-type="quali" onclick="toggleData(event,this)"><div class="dc-header"><h4>Entrevistas Semiestruturadas</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>Coleta primária em campo</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag quali">Qualitativo</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Análise de conteúdo (Bardin), categorização temática</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
+<div class="data-card" data-type="quali" onclick="toggleData(event,this)"><div class="dc-header"><h4>Entrevistas Semiestruturadas</h4><span class="arrow">▼</span></div><div class="dc-body">
+<div class="dc-row"><span class="dc-label">Fonte</span><span class="dc-value" contenteditable="true" onblur="saveAll()">Coleta primária em campo</span></div>
+<div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div>
+<div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag quali">Qualitativo</span></div>
+<div class="dc-row"><span class="dc-label">Análises</span><span class="dc-value" contenteditable="true" onblur="saveAll()">Análise de conteúdo (Bardin), categorização temática</span></div>
+<div class="dc-row"><span class="dc-label">Notas</span><span class="dc-value" contenteditable="true" onblur="saveAll()">—</span></div>
+</div></div>
 
-<div class="data-card" data-type="sec" onclick="toggleData(event,this)"><div class="dc-header"><h4>Dados PDRS/Microbacias II</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>CATI/SAA-SP, relatórios do projeto</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel em-andamento" onchange="updSel(this);event.stopPropagation()"><option>Não iniciado</option><option selected>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag sec">Secundário</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Histórico do programa, lotes beneficiados, investimentos realizados</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
+<div class="data-card" data-type="sec" onclick="toggleData(event,this)"><div class="dc-header"><h4>Dados PDRS/Microbacias II</h4><span class="arrow">▼</span></div><div class="dc-body">
+<div class="dc-row"><span class="dc-label">Fonte</span><span class="dc-value" contenteditable="true" onblur="saveAll()">CATI/SAA-SP, relatórios do projeto</span></div>
+<div class="dc-row"><span class="dc-label">Status</span><select class="status-sel em-andamento" onchange="updSel(this);event.stopPropagation()"><option>Não iniciado</option><option selected>Em andamento</option><option>Concluído</option></select></div>
+<div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag sec">Secundário</span></div>
+<div class="dc-row"><span class="dc-label">Análises</span><span class="dc-value" contenteditable="true" onblur="saveAll()">Histórico do programa, lotes beneficiados, investimentos realizados</span></div>
+<div class="dc-row"><span class="dc-label">Notas</span><span class="dc-value" contenteditable="true" onblur="saveAll()">—</span></div>
+</div></div>
 
-<div class="data-card" data-type="sec" onclick="toggleData(event,this)"><div class="dc-header"><h4>Dados INCRA (SIPRA/SRFA)</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>INCRA-SP / Sistema SIPRA</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel em-andamento" onchange="updSel(this);event.stopPropagation()"><option>Não iniciado</option><option selected>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag sec">Secundário</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Perfil dos assentamentos, número de famílias, área total</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
+<div class="data-card" data-type="sec" onclick="toggleData(event,this)"><div class="dc-header"><h4>Dados INCRA (SIPRA/SRFA)</h4><span class="arrow">▼</span></div><div class="dc-body">
+<div class="dc-row"><span class="dc-label">Fonte</span><span class="dc-value" contenteditable="true" onblur="saveAll()">INCRA-SP / Sistema SIPRA</span></div>
+<div class="dc-row"><span class="dc-label">Status</span><select class="status-sel em-andamento" onchange="updSel(this);event.stopPropagation()"><option>Não iniciado</option><option selected>Em andamento</option><option>Concluído</option></select></div>
+<div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag sec">Secundário</span></div>
+<div class="dc-row"><span class="dc-label">Análises</span><span class="dc-value" contenteditable="true" onblur="saveAll()">Perfil dos assentamentos, número de famílias, área total</span></div>
+<div class="dc-row"><span class="dc-label">Notas</span><span class="dc-value" contenteditable="true" onblur="saveAll()">—</span></div>
+</div></div>
 
-<div class="data-card" data-type="geo" onclick="toggleData(event,this)"><div class="dc-header"><h4>Shapefiles dos Assentamentos</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>INCRA / ITESP</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag geo">Georreferenciado</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Mapeamento espacial, localização dos lotes, contexto territorial</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
+<div class="data-card" data-type="geo" onclick="toggleData(event,this)"><div class="dc-header"><h4>Shapefiles dos Assentamentos</h4><span class="arrow">▼</span></div><div class="dc-body">
+<div class="dc-row"><span class="dc-label">Fonte</span><span class="dc-value" contenteditable="true" onblur="saveAll()">INCRA / ITESP</span></div>
+<div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div>
+<div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag geo">Georreferenciado</span></div>
+<div class="dc-row"><span class="dc-label">Análises</span><span class="dc-value" contenteditable="true" onblur="saveAll()">Mapeamento espacial, localização dos lotes, contexto territorial</span></div>
+<div class="dc-row"><span class="dc-label">Notas</span><span class="dc-value" contenteditable="true" onblur="saveAll()">—</span></div>
+</div></div>
 
-<div class="data-card" data-type="sec" onclick="toggleData(event,this)"><div class="dc-header"><h4>DAP / CAF</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>MDA / SEAD</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag sec">Secundário</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Acesso a políticas públicas, perfil socioeconômico</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
+<div class="data-card" data-type="sec" onclick="toggleData(event,this)"><div class="dc-header"><h4>DAP / CAF</h4><span class="arrow">▼</span></div><div class="dc-body">
+<div class="dc-row"><span class="dc-label">Fonte</span><span class="dc-value" contenteditable="true" onblur="saveAll()">MDA / SEAD</span></div>
+<div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div>
+<div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag sec">Secundário</span></div>
+<div class="dc-row"><span class="dc-label">Análises</span><span class="dc-value" contenteditable="true" onblur="saveAll()">Acesso a políticas públicas, perfil socioeconômico</span></div>
+<div class="dc-row"><span class="dc-label">Notas</span><span class="dc-value" contenteditable="true" onblur="saveAll()">—</span></div>
+</div></div>
 
-<div class="data-card" data-type="sec" onclick="toggleData(event,this)"><div class="dc-header"><h4>Dados PAA/PNAE</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>CONAB / FNDE / Transparência</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option>Não iniciado</option><option selected>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag sec">Secundário</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Volume comercializado via compras públicas, valores, frequência</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
+<div class="data-card" data-type="sec" onclick="toggleData(event,this)"><div class="dc-header"><h4>Dados PAA/PNAE</h4><span class="arrow">▼</span></div><div class="dc-body">
+<div class="dc-row"><span class="dc-label">Fonte</span><span class="dc-value" contenteditable="true" onblur="saveAll()">CONAB / FNDE / Transparência</span></div>
+<div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option>Não iniciado</option><option selected>Em andamento</option><option>Concluído</option></select></div>
+<div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag sec">Secundário</span></div>
+<div class="dc-row"><span class="dc-label">Análises</span><span class="dc-value" contenteditable="true" onblur="saveAll()">Volume comercializado via compras públicas, valores, frequência</span></div>
+<div class="dc-row"><span class="dc-label">Notas</span><span class="dc-value" contenteditable="true" onblur="saveAll()">—</span></div>
+</div></div>
 
-<div class="data-card" data-type="quanti" onclick="toggleData(event,this)"><div class="dc-header"><h4>Censo Agropecuário (IBGE)</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>IBGE / SIDRA</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag quanti">Quantitativo</span><span class="dc-tag sec">Secundário</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Contexto municipal, comparação com agricultura familiar em geral</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
+<div class="data-card" data-type="quanti" onclick="toggleData(event,this)"><div class="dc-header"><h4>Censo Agropecuário (IBGE)</h4><span class="arrow">▼</span></div><div class="dc-body">
+<div class="dc-row"><span class="dc-label">Fonte</span><span class="dc-value" contenteditable="true" onblur="saveAll()">IBGE / SIDRA</span></div>
+<div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div>
+<div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag quanti">Quantitativo</span><span class="dc-tag sec">Secundário</span></div>
+<div class="dc-row"><span class="dc-label">Análises</span><span class="dc-value" contenteditable="true" onblur="saveAll()">Contexto municipal, comparação com agricultura familiar em geral</span></div>
+<div class="dc-row"><span class="dc-label">Notas</span><span class="dc-value" contenteditable="true" onblur="saveAll()">—</span></div>
+</div></div>
 
-<div class="data-card" data-type="quali" onclick="toggleData(event,this)"><div class="dc-header"><h4>Registros Fotográficos / Diário de Campo</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>Coleta primária</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag quali">Qualitativo</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Registro etnográfico, contextualização visual dos SAFs</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
+<div class="data-card" data-type="quali" onclick="toggleData(event,this)"><div class="dc-header"><h4>Registros Fotográficos / Diário de Campo</h4><span class="arrow">▼</span></div><div class="dc-body">
+<div class="dc-row"><span class="dc-label">Fonte</span><span class="dc-value" contenteditable="true" onblur="saveAll()">Coleta primária</span></div>
+<div class="dc-row"><span class="dc-label">Status</span><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select></div>
+<div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag quali">Qualitativo</span></div>
+<div class="dc-row"><span class="dc-label">Análises</span><span class="dc-value" contenteditable="true" onblur="saveAll()">Registro etnográfico, contextualização visual dos SAFs</span></div>
+<div class="dc-row"><span class="dc-label">Notas</span><span class="dc-value" contenteditable="true" onblur="saveAll()">—</span></div>
+</div></div>
 
-<div class="data-card" data-type="sec" onclick="toggleData(event,this)"><div class="dc-header"><h4>Literatura & Referências</h4><span class="arrow">▼</span></div><div class="dc-body"><div class="dc-row"><span class="dc-label">Fonte</span><span>Bases acadêmicas (Scopus, SciELO, Web of Science)</span></div><div class="dc-row"><span class="dc-label">Status</span><select class="status-sel em-andamento" onchange="updSel(this);event.stopPropagation()"><option>Não iniciado</option><option selected>Em andamento</option><option>Concluído</option></select></div><div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag sec">Secundário</span></div><div class="dc-row"><span class="dc-label">Análises possíveis</span><span>Revisão sistemática, mapeamento de lacunas teóricas</span></div><div class="dc-row"><span class="dc-label">Notas</span><span contenteditable="true" onblur="saveState()">—</span></div></div></div>
+<div class="data-card" data-type="sec" onclick="toggleData(event,this)"><div class="dc-header"><h4>Literatura & Referências</h4><span class="arrow">▼</span></div><div class="dc-body">
+<div class="dc-row"><span class="dc-label">Fonte</span><span class="dc-value" contenteditable="true" onblur="saveAll()">Bases acadêmicas (Scopus, SciELO, Web of Science)</span></div>
+<div class="dc-row"><span class="dc-label">Status</span><select class="status-sel em-andamento" onchange="updSel(this);event.stopPropagation()"><option>Não iniciado</option><option selected>Em andamento</option><option>Concluído</option></select></div>
+<div class="dc-row"><span class="dc-label">Tipo</span><span class="dc-tag sec">Secundário</span></div>
+<div class="dc-row"><span class="dc-label">Análises</span><span class="dc-value" contenteditable="true" onblur="saveAll()">Revisão sistemática, mapeamento de lacunas teóricas</span></div>
+<div class="dc-row"><span class="dc-label">Notas</span><span class="dc-value" contenteditable="true" onblur="saveAll()">—</span></div>
+</div></div>
 
 </div>
 </section>
@@ -281,11 +386,22 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 <script>
 /* NAV */
 function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active')});
 document.getElementById(id).classList.add('active');
 btn.classList.add('active');
 }
+
+/* TOAST */
+var toastTimer;
+function showToast(msg){
+var t=document.getElementById('toast');
+t.textContent=msg||'Salvo ✓';
+t.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer=setTimeout(function(){t.classList.remove('show')},1500);
+}
+
 /* STATUS SELECT */
 function updSel(el){
 el.className='status-sel';
@@ -293,27 +409,28 @@ var v=el.value||el.options[el.selectedIndex].text;
 if(v==='Concluído'||v==='Recebido') el.classList.add('concluido');
 else if(v==='Em andamento'||v==='Enviado') el.classList.add('em-andamento');
 else el.classList.add('nao-iniciado');
-saveState();
+saveAll();
 }
+
 /* DATA CARDS */
 function toggleData(e,card){
 if(e.target.tagName==='SELECT'||e.target.tagName==='OPTION'||e.target.isContentEditable) return;
 card.classList.toggle('open');
 }
 function filterData(type,btn){
-document.querySelectorAll('.filter-pill').forEach(b=>b.classList.remove('active'));
+document.querySelectorAll('.filter-pill').forEach(function(b){b.classList.remove('active')});
 btn.classList.add('active');
-document.querySelectorAll('.data-card').forEach(c=>{
+document.querySelectorAll('.data-card').forEach(function(c){
 if(type==='all') c.style.display='';
 else c.style.display=c.dataset.type===type?'':'none';
 });
 }
+
 /* SOLICITACOES */
 function toggleSol(e,card){
 if(e.target.tagName==='SELECT'||e.target.tagName==='OPTION'||e.target.isContentEditable||e.target.tagName==='A'||e.target.tagName==='BUTTON') return;
 card.classList.toggle('open');
 }
-function openSolLink(a){a.target='_blank'}
 function rmSolLink(b){b.parentElement.remove();saveSolState();}
 function addSolLink(btn){
 var url=prompt('Cole a URL:');
@@ -321,7 +438,7 @@ if(!url) return;
 var container=btn.previousElementSibling;
 var row=document.createElement('div');
 row.className='sol-link-row';
-row.innerHTML='<a href="'+url+'" target="_blank" onclick="openSolLink(this)">'+url+'</a><button class="rm-link" onclick="rmSolLink(this);event.stopPropagation()">✕</button>';
+row.innerHTML='<a href="'+url+'" target="_blank">'+url+'</a><button class="rm-link" onclick="rmSolLink(this);event.stopPropagation()">✕</button>';
 container.appendChild(row);
 saveSolState();
 }
@@ -334,27 +451,187 @@ card.setAttribute('onclick','toggleSol(event,this)');
 card.innerHTML='<div class="sol-header"><h4>'+name+'</h4><select class="status-sel nao-iniciado" onchange="updSel(this);event.stopPropagation()"><option selected>Pendente</option><option>Enviado</option><option>Recebido</option><option>Indisponível</option></select><span class="arrow">▼</span></div><div class="sol-body"><div class="sol-field"><div class="sol-field-label">Órgão / Contato</div><div contenteditable="true" onblur="saveSolState()">—</div></div><div class="sol-field"><div class="sol-field-label">Dados Solicitados</div><div contenteditable="true" onblur="saveSolState()">—</div></div><div class="sol-field"><div class="sol-field-label">Observações</div><div contenteditable="true" onblur="saveSolState()">—</div></div><div class="sol-field"><div class="sol-field-label">Links</div><div class="sol-links"></div><button class="add-link-btn" onclick="addSolLink(this);event.stopPropagation()">+ Adicionar link</button></div></div>';
 document.getElementById('sol-container').appendChild(card);
 saveSolState();
+showToast();
 }
-/* PERSISTENCE */
-function saveState(){
-try{
-var d={selects:[],edits:[]};
-document.querySelectorAll('#etapas .status-sel, #dados .status-sel').forEach(function(s){d.selects.push(s.selectedIndex)});
-document.querySelectorAll('#dados [contenteditable]').forEach(function(e){d.edits.push(e.innerHTML)});
-localStorage.setItem('mestrado-dash',JSON.stringify(d));
-}catch(e){}
+
+/* KANBAN — ADD/REMOVE */
+function addKb(btn){
+var text=prompt('Nova tarefa:');
+if(!text) return;
+var card=document.createElement('div');
+card.className='kb-card';
+card.innerHTML='<span class="kb-text" contenteditable="true" onblur="saveAll()">'+text+'</span><button class="kb-rm" onclick="removeKb(this)" title="Remover">✕</button>';
+btn.parentElement.insertBefore(card,btn);
+saveAll();
+showToast();
 }
-function loadState(){
+function removeKb(btn){
+btn.parentElement.remove();
+saveAll();
+showToast('Removido');
+}
+
+/* OBJECTIVES — ADD/REMOVE */
+function addObj(){
+var n=document.querySelectorAll('#obj-list .obj-card').length;
+var card=document.createElement('div');
+card.className='obj-card';
+card.innerHTML='<span class="tag esp">Específico '+n+'</span><button class="remove-btn" onclick="removeObj(this)" title="Remover">✕</button><p contenteditable="true" onblur="saveAll()">Novo objetivo específico...</p>';
+document.getElementById('obj-list').appendChild(card);
+card.querySelector('p').focus();
+saveAll();
+showToast();
+}
+function removeObj(btn){
+if(!confirm('Remover este objetivo?')) return;
+btn.parentElement.remove();
+saveAll();
+showToast('Removido');
+}
+
+/* ===== SAVE/LOAD ALL ===== */
+function saveAll(){
 try{
-var raw=localStorage.getItem('mestrado-dash');
+var d={};
+/* Hero */
+var hero=document.querySelector('.hero-content');
+d.heroTitle=hero.querySelector('h1').innerHTML;
+d.heroSub=hero.querySelector('p').innerHTML;
+/* Stats */
+d.stats=[];
+document.querySelectorAll('#stats-grid .stat-card').forEach(function(c){
+d.stats.push({num:c.querySelector('.num').innerHTML,label:c.querySelector('.label').innerHTML});
+});
+/* Objectives */
+d.objs=[];
+document.querySelectorAll('#obj-list .obj-card').forEach(function(c){
+d.objs.push({tag:c.querySelector('.tag').textContent,tagClass:c.querySelector('.tag').className,text:c.querySelector('p').innerHTML});
+});
+/* Timeline */
+d.timeline=[];
+document.querySelectorAll('#timeline .tl-item').forEach(function(item){
+var card=item.querySelector('.tl-card');
+d.timeline.push({
+title:card.querySelector('h4').innerHTML,
+desc:card.querySelector('.tl-desc').innerHTML,
+date:card.querySelector('.tl-date').innerHTML,
+status:card.querySelector('.status-sel').selectedIndex
+});
+});
+/* Kanban */
+d.kanban={};
+document.querySelectorAll('#kanban .kb-col').forEach(function(col){
+var key=col.dataset.col;
+d.kanban[key]=[];
+col.querySelectorAll('.kb-card .kb-text').forEach(function(t){
+d.kanban[key].push(t.innerHTML);
+});
+});
+/* Methods */
+d.methods=[];
+document.querySelectorAll('#method-grid .method-card').forEach(function(c){
+d.methods.push({title:c.querySelector('h4').innerHTML,desc:c.querySelector('p').innerHTML});
+});
+/* Data cards */
+d.dataCards=[];
+document.querySelectorAll('#data-grid .data-card').forEach(function(c){
+var obj={status:0,editables:[]};
+var sel=c.querySelector('.status-sel');
+if(sel) obj.status=sel.selectedIndex;
+c.querySelectorAll('.dc-value[contenteditable]').forEach(function(e){obj.editables.push(e.innerHTML)});
+d.dataCards.push(obj);
+});
+localStorage.setItem('mestrado-v2',JSON.stringify(d));
+showToast();
+}catch(e){console.error('save error',e)}
+}
+
+function loadAll(){
+try{
+var raw=localStorage.getItem('mestrado-v2');
 if(!raw) return;
 var d=JSON.parse(raw);
-var sels=document.querySelectorAll('#etapas .status-sel, #dados .status-sel');
-d.selects.forEach(function(v,i){if(sels[i]){sels[i].selectedIndex=v;updSel(sels[i])}});
-var edits=document.querySelectorAll('#dados [contenteditable]');
-d.edits.forEach(function(v,i){if(edits[i]) edits[i].innerHTML=v});
-}catch(e){}
+/* Hero */
+if(d.heroTitle){
+var hero=document.querySelector('.hero-content');
+hero.querySelector('h1').innerHTML=d.heroTitle;
+hero.querySelector('p').innerHTML=d.heroSub;
 }
+/* Stats */
+if(d.stats){
+var cards=document.querySelectorAll('#stats-grid .stat-card');
+d.stats.forEach(function(s,i){
+if(cards[i]){
+cards[i].querySelector('.num').innerHTML=s.num;
+cards[i].querySelector('.label').innerHTML=s.label;
+}
+});
+}
+/* Objectives */
+if(d.objs){
+var list=document.getElementById('obj-list');
+list.innerHTML='';
+d.objs.forEach(function(o){
+var card=document.createElement('div');
+card.className='obj-card';
+card.innerHTML='<span class="'+o.tagClass+'">'+o.tag+'</span><button class="remove-btn" onclick="removeObj(this)" title="Remover">✕</button><p contenteditable="true" onblur="saveAll()">'+o.text+'</p>';
+list.appendChild(card);
+});
+}
+/* Timeline */
+if(d.timeline){
+var items=document.querySelectorAll('#timeline .tl-item');
+d.timeline.forEach(function(t,i){
+if(!items[i]) return;
+var card=items[i].querySelector('.tl-card');
+card.querySelector('h4').innerHTML=t.title;
+card.querySelector('.tl-desc').innerHTML=t.desc;
+card.querySelector('.tl-date').innerHTML=t.date;
+var sel=card.querySelector('.status-sel');
+sel.selectedIndex=t.status;
+updSel(sel);
+});
+}
+/* Kanban */
+if(d.kanban){
+document.querySelectorAll('#kanban .kb-col').forEach(function(col){
+var key=col.dataset.col;
+if(!d.kanban[key]) return;
+col.querySelectorAll('.kb-card').forEach(function(c){c.remove()});
+var addBtn=col.querySelector('.add-kb-btn');
+d.kanban[key].forEach(function(text){
+var card=document.createElement('div');
+card.className='kb-card';
+card.innerHTML='<span class="kb-text" contenteditable="true" onblur="saveAll()">'+text+'</span><button class="kb-rm" onclick="removeKb(this)" title="Remover">✕</button>';
+col.insertBefore(card,addBtn);
+});
+});
+}
+/* Methods */
+if(d.methods){
+var mcards=document.querySelectorAll('#method-grid .method-card');
+d.methods.forEach(function(m,i){
+if(mcards[i]){
+mcards[i].querySelector('h4').innerHTML=m.title;
+mcards[i].querySelector('p').innerHTML=m.desc;
+}
+});
+}
+/* Data cards */
+if(d.dataCards){
+var dcards=document.querySelectorAll('#data-grid .data-card');
+d.dataCards.forEach(function(obj,i){
+if(!dcards[i]) return;
+var sel=dcards[i].querySelector('.status-sel');
+if(sel){sel.selectedIndex=obj.status;updSel(sel)}
+var edits=dcards[i].querySelectorAll('.dc-value[contenteditable]');
+(obj.editables||[]).forEach(function(v,j){if(edits[j]) edits[j].innerHTML=v});
+});
+}
+}catch(e){console.error('load error',e)}
+}
+
+/* SOLICITACOES SAVE/LOAD */
 function saveSolState(){
 try{
 var cards=[];
@@ -365,6 +642,7 @@ c.querySelectorAll('.sol-link-row a').forEach(function(a){obj.links.push(a.href)
 cards.push(obj);
 });
 localStorage.setItem('mestrado-sol',JSON.stringify(cards));
+showToast();
 }catch(e){}
 }
 function loadSolState(){
@@ -381,7 +659,7 @@ card.setAttribute('onclick','toggleSol(event,this)');
 var opts=['Pendente','Enviado','Recebido','Indisponível'];
 var optHtml=opts.map(function(o,i){return '<option'+(i===obj.status?' selected':'')+'>'+o+'</option>'}).join('');
 var linksHtml='';
-(obj.links||[]).forEach(function(url){linksHtml+='<div class="sol-link-row"><a href="'+url+'" target="_blank" onclick="openSolLink(this)">'+url+'</a><button class="rm-link" onclick="rmSolLink(this);event.stopPropagation()">✕</button></div>'});
+(obj.links||[]).forEach(function(url){linksHtml+='<div class="sol-link-row"><a href="'+url+'" target="_blank">'+url+'</a><button class="rm-link" onclick="rmSolLink(this);event.stopPropagation()">✕</button></div>'});
 var f=obj.fields||['—','—','—'];
 card.innerHTML='<div class="sol-header"><h4>'+obj.title+'</h4><select class="status-sel" onchange="updSel(this);event.stopPropagation()">'+optHtml+'</select><span class="arrow">▼</span></div><div class="sol-body"><div class="sol-field"><div class="sol-field-label">Órgão / Contato</div><div contenteditable="true" onblur="saveSolState()">'+(f[0]||'—')+'</div></div><div class="sol-field"><div class="sol-field-label">Dados Solicitados</div><div contenteditable="true" onblur="saveSolState()">'+(f[1]||'—')+'</div></div><div class="sol-field"><div class="sol-field-label">Observações</div><div contenteditable="true" onblur="saveSolState()">'+(f[2]||'—')+'</div></div><div class="sol-field"><div class="sol-field-label">Links</div><div class="sol-links">'+linksHtml+'</div><button class="add-link-btn" onclick="addSolLink(this);event.stopPropagation()">+ Adicionar link</button></div></div>';
 container.appendChild(card);
@@ -390,8 +668,9 @@ updSel(sel);
 });
 }catch(e){}
 }
+
 /* INIT */
-loadState();
+loadAll();
 loadSolState();
 </script>
 </body>
